@@ -1,3 +1,4 @@
+import {validateRights,buildLicenseMeta} from './rights.mjs';
 // GLB editing deliberately preserves original node/accessor/buffer indices.
 export const MAX_BYTES = 100 * 1024 * 1024;
 export const REQUIRED = ['hips','spine','head','leftUpperArm','leftLowerArm','leftHand','rightUpperArm','rightLowerArm','rightHand','leftUpperLeg','leftLowerLeg','leftFoot','rightUpperLeg','rightLowerLeg','rightFoot'];
@@ -129,10 +130,11 @@ export function autoExpressions(json){
   if(!result.blink){const pair=entries.filter(e=>['eyeblinkleft','eyeblinkright','blinkleft','blinkright'].includes(normalize(e.name)));if(pair.length>=2)result.blink=pair.map(e=>({node:e.node,index:e.index}));}
   return result;
 }
-export function convert(parsed,{map,expressions={},meta,poseConfirmed=false}) {
+export function convert(parsed,{map,expressions={},meta,rights,poseConfirmed=false}) {
   const inspection=inspect(parsed.json),errors=[...inspection.errors,...validateMap(parsed.json,map)];
   if(!poseConfirmed)errors.push('請先確認模型為 T-pose、直立、正面朝 +Z，且單位為公尺。');
   if(!meta?.name?.trim()||!meta.authors?.length||meta.authors.some(a=>!a.trim()))errors.push('請填寫模型名稱與原作者。');
+  errors.push(...validateRights(meta,rights));
   if(errors.length)throw new Error([...new Set(errors)].join('\n'));
   const json=JSON.parse(JSON.stringify(parsed.json));
   const validMorphs=new Set(morphs(json).map(e=>`${e.node}:${e.index}`)),preset={};
@@ -141,10 +143,10 @@ export function convert(parsed,{map,expressions={},meta,poseConfirmed=false}) {
     if(binds.some(b=>!validMorphs.has(`${b.node}:${b.index}`)))throw new Error('表情對應包含無效的節點或索引。');
     preset[key]={morphTargetBinds:binds.map(b=>({...b,weight:1})),isBinary:false,overrideBlink:'none',overrideLookAt:'none',overrideMouth:'none'};
   }
-  json.extensions??={};json.extensions.VRMC_vrm={specVersion:'1.0',meta:{...meta,name:meta.name.trim(),authors:meta.authors.map(a=>a.trim()),licenseUrl:'https://vrm.dev/licenses/1.0/'},humanoid:{humanBones:Object.fromEntries(Object.entries(map).map(([key,node])=>[key,{node}]))}};
+  json.extensions??={};json.extensions.VRMC_vrm={specVersion:'1.0',meta:buildLicenseMeta(parsed.json,meta,rights),humanoid:{humanBones:Object.fromEntries(Object.entries(map).map(([key,node])=>[key,{node}]))}};
   if(Object.keys(preset).length)json.extensions.VRMC_vrm.expressions={preset};
   json.extensionsUsed=[...new Set([...(json.extensionsUsed??[]),'VRMC_vrm'])];
   json.extensionsRequired=[...new Set([...(json.extensionsRequired??[]),'VRMC_vrm'])];
-  json.asset={...json.asset,generator:`${json.asset.generator?json.asset.generator+'; ':''}Avatar Forge Prototype 0.1.0`};
+  json.asset={...json.asset,generator:`${json.asset.generator?json.asset.generator+'; ':''}Avatar Forge Prototype 0.2.0`};
   return {bytes:writeGLB(json,parsed.chunks),json,warnings:inspection.warnings};
 }

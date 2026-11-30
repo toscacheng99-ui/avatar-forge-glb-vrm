@@ -1,6 +1,10 @@
 # Avatar Forge · 免費 GLB 轉 VRM 原型
 
-版本：0.1.0，2026-11-30。
+版本：0.2.0，2026-11-30。維持私人測試；沒有切換公開。
+
+本版加入每份模型的權利依據、權利人／明確授權者選擇、原條款保留、明確輸出條件及本版文件確認。僅持有、購買或不確定權限者可預覽，不輸出。勾選不是網站審核或權利人授權證明。
+
+網站內附：`terms.html`（使用條款）、`privacy.html`（隱私說明）、`licenses.html`（開源與模型授權）、`format-rights.html`（格式權利查核範圍）。公開營運者身分／專用聯絡及主機紀錄期限尚待正式公開前確認，本版使用原私人邀請管道聯絡，不虛構資料。
 
 支援已綁骨架、T-pose、直立、正面朝 +Z、以公尺為單位的人形 GLB，輸出 VRM 1.0。所有模型處理在瀏覽器內進行，沒有後端模型上傳、外部 AI API、帳號、追蹤分析或遠端字型。網站本身仍需由網頁主機提供初次下載。
 
@@ -13,8 +17,8 @@
 1. 點「載入範例角色」，或選擇自己的 GLB（最大 100 MiB）。
 2. 檢查必要骨架與選用骨架，必要時手動修正下拉選單。
 3. 可在表情區多選對應目標；左右眼可以共同對應眨眼。
-4. 填寫模型名稱、原作者及正確使用條件。範例角色為自行生成的 CC0 素材。
-5. 確認原模型姿勢、朝向與單位，點「建立並檢查 VRM」。
+4. 填寫模型名稱、原作者及正確使用條件。範例角色為自行生成的 CC0 素材；範例會提供已知條件，但不預勾確認。
+5. 記錄權利依據、確認能設定 VRM 條件且未改寫原條款；閱讀本版使用條款及隱私說明並確認。修改來源、作者或輸出條件後須重新確認。再確認姿勢、朝向與單位，點「建立並檢查 VRM」。
 6. 在 VRM 輸出預覽中測試抬手、眨眼、嘴型，下載 `.vrm` 和可選的 JSON 報告。
 7. 再到你的目標 VRM 軟體檢查實際外觀、姿勢與動作。
 
@@ -42,7 +46,7 @@
 
 ## 驗證結果
 
-`npm test`：10 項通過。包括原創範例及轉換後 glTF 驗證（Khronos gltf-validator 零 errors）、binary buffer 與索引保留、three-vrm 回讀、normalized pose 更新、嘴型測試、錯誤阻擋、多網格、手動對應及無表情輸出。
+`npm test`：20 項通過。包括原創範例及轉換後 glTF 驗證（Khronos gltf-validator 零 errors）、binary buffer 與索引保留、three-vrm 回讀、normalized pose 更新、嘴型測試、錯誤阻擋、多網格、手動對應及無表情輸出；另驗證權限與本版確認的核心阻擋、不得使用隱含授權預設、原版權保留、第三方授權依據、文件連結與未預勾。
 
 `npm run build`：成功，依賴完整打包。HTTP 本機首頁回應 200。
 
@@ -68,4 +72,10 @@ npm start
 - VRM 1.0：https://github.com/vrm-c/vrm-specification/tree/master/specification/VRMC_vrm-1.0
 - Khronos glTF validator：https://github.com/KhronosGroup/glTF-Validator
 
-第三方授權見 `dist/THIRD-PARTY-LICENSES.txt` 與安裝套件原授權。本專案未複製第三方 GLB 轉 VRM 專案的轉換程式。
+第三方授權見 `dist/THIRD-PARTY-LICENSES.txt`（依實際瀏覽器打包輸入自動產生）、`dist/runtime-components.json`、`dist/DEVELOPMENT-LICENSES.txt` 與安裝套件原授權。缺少完整授權文字時建置會失敗。本專案未複製第三方 GLB 轉 VRM 專案的轉換程式。
+
+## 格式權利費查核界線
+
+2026-11-30 已讀 Khronos 檔案格式採用者計畫及 Legal Terms、glTF 規格著作權條款、VRM Consortium 歷史介紹、VRM Public License 1.0 與目前實際元件授權。未見僅接受 GLB／輸出 VRM 就須按次向上述組織繳格式權利金的條款。這不是全面專利排除或零權利金保證；未取得個別書面承諾、未作逐國專利與請求項分析，也未加入採用者／互惠專利計畫。VRM 模型授權的 royalty-free 不能當作格式專利授權。
+
+六份官方資料原樣快照及 SHA-256 在 `test-results/legal-sources-20261130/manifest.json`，僅保存於本機，未放進網站部署資產。`scripts/snapshot-legal-sources.py` 可再次取得新快照；重新查核時應另外保存日期與版本。

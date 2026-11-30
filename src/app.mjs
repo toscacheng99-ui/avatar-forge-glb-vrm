@@ -4,6 +4,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {VRMLoaderPlugin} from '@pixiv/three-vrm';
 import {parseGLB,inspect,autoMap,validateMap,REQUIRED,BONE_KEYS,LABELS,morphs,autoExpressions,EXPRESSION_LABELS,convert} from './core.mjs';
 import {createDemo} from './demo.mjs';
+import {POLICY_VERSION,CHOICES,BOOLEAN_RIGHTS,sourceNotices,validateRights} from './rights.mjs';
 
 const $=id=>document.getElementById(id);
 let current=null,map={},expressions={},result=null,revision=0,editVersion=0,busy=false,previewReady=false,activeVRM=null;
@@ -42,13 +43,36 @@ async function readScene(bytes,vrm=false){
   return loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
 }
 function invalidate(){editVersion++;result=null;$('outputControls').hidden=true;if(animationTest&&activeVRM){activeVRM.humanoid.resetNormalizedPose();animationTest=false;$('poseButton').textContent='測試抬手';}updateControls();}
+function licenseInputs(){
+  const meta={name:$('modelName').value,authors:$('authors').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean),copyrightInformation:$('copyrightInformation').value};
+  for(const key of Object.keys(CHOICES))meta[key]=$(key).value;
+  for(const key of BOOLEAN_RIGHTS)meta[key]=$(key).value===''?undefined:$(key).value==='true';
+  if($('licenseUrl').value.trim())meta.otherLicenseUrl=$('licenseUrl').value.trim();
+  const rights={role:$('rightsRole').value,basis:$('rightsBasis').value,authority:$('rightsAuthority').value,rightsConfirmed:$('rightsConfirmed').checked,originalTermsConfirmed:$('originalTermsConfirmed').checked,termsAccepted:$('termsAccepted').checked,policyVersion:POLICY_VERSION};
+  return {meta,rights};
+}
+function showRightsRole(){
+  const role=$('rightsRole').value;$('authorityField').hidden=role!=='authorized';
+  $('rightsRoleHint').textContent=['user','unknown'].includes(role)?'目前只開放預覽與檢查。請先向權利人確認轉換及設定 VRM 條件的權限。':role==='authorized'?'請記錄授權依據。購買憑證或一般使用許可，不一定允許設定輸出條件。':'只有對全部素材有相應權限，才可設定輸出條件；工具不會驗證或授予權限。';
+}
+function resetRights(demo,json){
+  for(const key of [...Object.keys(CHOICES),...BOOLEAN_RIGHTS])$(key).value='';
+  for(const id of ['rightsConfirmed','originalTermsConfirmed','termsAccepted'])$(id).checked=false;
+  $('rightsRole').value=demo?'authorized':'';$('rightsBasis').value=demo?'Avatar Forge 原創程序式範例；以 CC0 1.0 提供。原作說明：https://creativecommons.org/publicdomain/zero/1.0/':'';
+  $('rightsAuthority').value=demo?'本站內建原創範例以 CC0 提供，依其條款可轉換並設定本次 VRM 使用條件；仍需自行閱讀確認。':'';
+  $('copyrightInformation').value='';$('licenseUrl').value=demo?'https://creativecommons.org/publicdomain/zero/1.0/':'';
+  if(demo){const values={avatarPermission:'everyone',commercialUsage:'corporation',modification:'allowModificationRedistribution',creditNotation:'unnecessary',allowRedistribution:'true',allowExcessivelyViolentUsage:'true',allowExcessivelySexualUsage:'true',allowPoliticalOrReligiousUsage:'true',allowAntisocialOrHateUsage:'true'};for(const [key,value]of Object.entries(values))$(key).value=value;}
+  const notices=sourceNotices(json);$('sourceRights').textContent=notices.length?notices.map(n=>`${n.path}\n${n.text}`).join('\n\n'):'原檔未找到可辨識的權利文字；這不是無權利或可自由使用的證明。請自行查閱模型來源。';
+  showRightsRole();
+}
 function updateControls(){
   const requiredCount=REQUIRED.filter(k=>Number.isInteger(map[k])).length;$('mappedBadge').textContent=`${requiredCount} / 15 必要`;
   const info=!!$('modelName').value.trim()&&!!$('authors').value.trim();
   const errors=current?[...inspect(current.parsed.json).errors,...validateMap(current.parsed.json,map)]:['沒有模型'];
-  $('convertButton').disabled=busy||!previewReady||!info||!$('poseConfirmed').checked||errors.length>0;
+  const {meta,rights}=licenseInputs(),rightsErrors=validateRights(meta,rights);
+  $('convertButton').disabled=busy||!previewReady||!info||!$('poseConfirmed').checked||errors.length>0||rightsErrors.length>0;
   $('autoMapButton').disabled=!current||busy;
-  $('exportHint').textContent=busy?'正在本機檢查模型…':!current?'載入模型後，完成必要對應、資訊與姿勢確認即可轉換。':errors.length?`還有 ${errors.length} 項結構或骨架問題需要處理。`:!info?'請填寫模型名稱與原作者。':!$('poseConfirmed').checked?'請先確認原模型姿勢、朝向與單位。':!previewReady?'3D 預覽尚未成功，暫停轉換。':'準備完成。可在本機建立 VRM 並檢查。';
+  $('exportHint').textContent=busy?'正在本機檢查模型…':!current?'載入模型後，完成必要對應、資訊、權利與姿勢確認即可轉換。':errors.length?`還有 ${errors.length} 項結構或骨架問題需要處理。`:!info?'請填寫模型名稱與原作者。':rightsErrors.length?rightsErrors[0]:!$('poseConfirmed').checked?'請先確認原模型姿勢、朝向與單位。':!previewReady?'3D 預覽尚未成功，暫停轉換。':'確認完成。可在本機建立 VRM；這不是網站驗證你已獲得授權。';
 }
 function renderReport(extra=[]){
   const target=$('report');target.replaceChildren();if(!current)return;
@@ -73,6 +97,7 @@ function renderExpressions(){
 }
 async function loadBytes(bytes,name,{demo=false}={}){
   const request=++revision;busy=true;previewReady=false;current=null;map={};expressions={};invalidate();$('fileBadge').textContent=name;status('正在本機讀取與檢查…');$('poseConfirmed').checked=false;
+  resetRights(false,{});
   if(modelRoot){scene.remove(modelRoot);disposeObject(modelRoot);modelRoot=null;}
   if(skeletonHelper){scene.remove(skeletonHelper);skeletonHelper.geometry.dispose();skeletonHelper.material.dispose();skeletonHelper=null;}
   activeVRM=null;animationTest=false;$('emptyState').hidden=false;$('viewerHint').hidden=true;$('skeletonButton').disabled=true;$('frameButton').disabled=true;
@@ -80,8 +105,7 @@ async function loadBytes(bytes,name,{demo=false}={}){
   for(const id of ['statJoints','statMeshes','statMorphs','statSize'])$(id).textContent='—';
   try{
     const parsed=parseGLB(bytes);current={parsed,name,size:bytes.length};const found=autoMap(parsed.json);map=found.map;expressions=autoExpressions(parsed.json);
-    $('modelName').value=name.replace(/\.glb$/i,'');$('authors').value=demo?'Avatar Forge Demo':'';$('licenseUrl').value=demo?'https://creativecommons.org/publicdomain/zero/1.0/':'';
-    $('avatarPermission').value=demo?'everyone':'onlyAuthor';$('commercialUsage').value=demo?'corporation':'personalNonProfit';$('modification').value=demo?'allowModificationRedistribution':'prohibited';$('allowRedistribution').checked=demo;$('creditNotation').value=demo?'unnecessary':'required';
+    $('modelName').value=name.replace(/\.glb$/i,'');$('authors').value=demo?'Avatar Forge Demo':'';resetRights(demo,parsed.json);
     $('statJoints').textContent=inspect(parsed.json).joints.length;$('statMeshes').textContent=inspect(parsed.json).meshCount;$('statMorphs').textContent=morphs(parsed.json).length;$('statSize').textContent=(bytes.length/1024/1024).toFixed(2)+' MB';
     renderBoneFields();renderExpressions();renderReport();$('step2').classList.add('active');$('step3').classList.remove('active');
     const issues=inspect(parsed.json).errors;
@@ -98,18 +122,17 @@ const drop=$('viewer');drop.addEventListener('dragover',e=>{e.preventDefault();d
 $('skeletonButton').addEventListener('click',()=>{if(skeletonHelper){skeletonHelper.visible=!skeletonHelper.visible;$('skeletonButton').textContent=skeletonHelper.visible?'隱藏骨架':'顯示骨架';}});
 $('frameButton').addEventListener('click',frameModel);
 $('autoMapButton').addEventListener('click',()=>{if(!current)return;map=autoMap(current.parsed.json).map;renderBoneFields();invalidate();renderReport();status('已依骨架名稱重新對應；請確認左右與階層。');});
-for(const id of ['modelName','authors','avatarPermission','commercialUsage','modification','allowRedistribution','creditNotation','licenseUrl','poseConfirmed'])$(id).addEventListener('input',()=>{invalidate();});
+for(const id of ['modelName','authors',...Object.keys(CHOICES),...BOOLEAN_RIGHTS,'licenseUrl','copyrightInformation','rightsRole','rightsBasis','rightsAuthority','rightsConfirmed','originalTermsConfirmed','termsAccepted','poseConfirmed'])$(id).addEventListener('input',()=>{if(!['rightsConfirmed','originalTermsConfirmed','termsAccepted','poseConfirmed'].includes(id)){$('rightsConfirmed').checked=false;$('originalTermsConfirmed').checked=false;}if(id==='rightsRole')showRightsRole();invalidate();});
 $('convertButton').addEventListener('click',async()=>{
   if(!current||busy)return;busy=true;invalidate();status('正在建立 VRM，並用 VRM 載入器重新檢查…');const request=revision,version=editVersion;
   try{
-    const otherLicenseUrl=$('licenseUrl').value.trim();if(otherLicenseUrl){const u=new URL(otherLicenseUrl);if(!['http:','https:'].includes(u.protocol))throw new Error('授權說明網址僅接受 http 或 https。');}
-    const meta={name:$('modelName').value,authors:$('authors').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean),avatarPermission:$('avatarPermission').value,commercialUsage:$('commercialUsage').value,modification:$('modification').value,allowRedistribution:$('allowRedistribution').checked,creditNotation:$('creditNotation').value};if(otherLicenseUrl)meta.otherLicenseUrl=otherLicenseUrl;
-    const output=convert(current.parsed,{map,expressions,meta,poseConfirmed:$('poseConfirmed').checked});
+    const {meta,rights}=licenseInputs();
+    const output=convert(current.parsed,{map,expressions,meta,rights,poseConfirmed:$('poseConfirmed').checked});
     const gltf=await readScene(output.bytes,true);if(request!==revision||version!==editVersion){disposeObject(gltf.scene);if(request===revision)status('設定已變更，請重新建立 VRM。');return;}
     if(!gltf.userData.vrm)throw new Error('輸出未能被 VRM 載入器識別，已停止下載。');
     const missing=REQUIRED.filter(k=>!gltf.userData.vrm.humanoid.getRawBoneNode(k));if(missing.length)throw new Error('VRM 回讀缺少必要骨架：'+missing.join(', '));
     showModel(gltf,true);
-    result={...output,report:{tool:'Avatar Forge 0.1.0',date:new Date().toISOString(),input:current.name,inputBytes:current.size,outputBytes:output.bytes.length,format:'VRM 1.0',humanBones:{...map},expressions:JSON.parse(JSON.stringify(expressions)),checks:['GLB 結構解析','必要骨架、唯一性與父子階層','VRM 載入器重新讀取'],warnings:output.warnings,notVerified:['目標應用相容性','T-pose／朝向／公尺單位由使用者確認','新增嘴型、物理與姿勢修正未執行']}};
+    result={...output,report:{tool:'Avatar Forge 0.2.0',date:new Date().toISOString(),input:current.name,inputBytes:current.size,outputBytes:output.bytes.length,format:'VRM 1.0',humanBones:{...map},expressions:JSON.parse(JSON.stringify(expressions)),rightsDeclaration:{...rights,notVerifiedBySite:true,notSentToServer:true},originalNotices:sourceNotices(current.parsed.json),outputLicense:output.json.extensions.VRMC_vrm.meta,checks:['GLB 結構解析','必要骨架、唯一性與父子階層','VRM 載入器重新讀取'],warnings:output.warnings,notVerified:['模型權利與授權依據的真實性','第三方專利或其他智慧財產權自由實施','目標應用相容性','T-pose／朝向／公尺單位由使用者確認','新增嘴型、物理與姿勢修正未執行']}};
     $('outputControls').hidden=false;$('step3').classList.add('active');$('blinkButton').disabled=!expressions.blink;$('mouthButton').disabled=!expressions.aa;renderReport([['ok','已建立 VRM 1.0，通過 VRM 載入器回讀與必要骨架檢查。']]);status('已完成。請先測試動作與表情，再下載 VRM。');
   }catch(e){if(request===revision){result=null;$('outputControls').hidden=true;status('轉換未完成：'+(e.message??e),true);}}finally{if(request===revision){busy=false;updateControls();}}
 });
@@ -120,4 +143,5 @@ function download(data,name,type){const url=URL.createObjectURL(new Blob([data],
 $('downloadButton').addEventListener('click',()=>{if(result)download(result.bytes,current.name.replace(/\.glb$/i,'')+'.vrm','model/gltf-binary');});
 $('reportButton').addEventListener('click',()=>{if(result)download(JSON.stringify(result.report,null,2),current.name.replace(/\.glb$/i,'')+'-report.json','application/json');});
 window.addEventListener('unhandledrejection',e=>{status('處理發生問題：'+(e.reason?.message??e.reason),true);});
-updateControls();
+for(const key of [...Object.keys(CHOICES),...BOOLEAN_RIGHTS]){$(key).prepend(option('','— 請依原條款選擇 —'));$(key).value='';}
+showRightsRole();updateControls();

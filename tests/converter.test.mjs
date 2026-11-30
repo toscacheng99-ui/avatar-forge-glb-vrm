@@ -5,9 +5,10 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {VRMLoaderPlugin} from '@pixiv/three-vrm';
 import {createDemo} from '../src/demo.mjs';
 import {parseGLB,writeGLB,inspect,autoMap,autoExpressions,validateMap,REQUIRED,convert} from '../src/core.mjs';
+import {POLICY_VERSION} from '../src/rights.mjs';
 globalThis.ProgressEvent??=class extends Event{constructor(type,init={}){super(type);Object.assign(this,init);}};
 const fixture=()=>parseGLB(createDemo());
-const options=j=>({map:autoMap(j).map,expressions:autoExpressions(j),meta:{name:'Test Avatar',authors:['Original fixture author'],avatarPermission:'onlyAuthor'},poseConfirmed:true});
+const options=j=>({map:autoMap(j).map,expressions:autoExpressions(j),meta:{name:'Test Avatar',authors:['Original fixture author'],avatarPermission:'onlyAuthor',commercialUsage:'personalNonProfit',modification:'prohibited',creditNotation:'required',allowRedistribution:false,allowExcessivelyViolentUsage:false,allowExcessivelySexualUsage:false,allowPoliticalOrReligiousUsage:false,allowAntisocialOrHateUsage:false},rights:{role:'owner',basis:'Original test fixture. All parts originally authored for this project.',rightsConfirmed:true,originalTermsConfirmed:true,termsAccepted:true,policyVersion:POLICY_VERSION},poseConfirmed:true});
 test('original sample and converted output pass Khronos glTF validation',async()=>{
   const input=createDemo();const initial=await validateBytes(input);assert.equal(initial.issues.numErrors,0,JSON.stringify(initial.issues.messages));
   const parsed=parseGLB(input),out=convert(parsed,options(parsed.json));const validated=await validateBytes(out.bytes);
