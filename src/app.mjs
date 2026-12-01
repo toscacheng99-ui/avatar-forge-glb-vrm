@@ -147,12 +147,11 @@ function updateBoneSummary(){
 }
 function updateControls(){
   updateBoneSummary();
-  const info=!!$('modelName').value.trim()&&!!$('authors').value.trim();
   const errors=current?[...inspect(current.parsed.json,currentLang).errors,...validateMap(current.parsed.json,map,currentLang)]:['no-model'];
   const {meta,rights}=licenseInputs(),rightsErrors=validateRights(meta,rights,currentLang);
-  $('convertButton').disabled=busy||!previewReady||!info||!$('poseConfirmed').checked||errors.length>0||rightsErrors.length>0;
+  $('convertButton').disabled=busy||!previewReady||errors.length>0||rightsErrors.length>0;
   $('autoMapButton').disabled=!current||busy;
-  $('exportHint').textContent=busy?tr('hintBusy'):!current?tr('hintNoModel'):errors.length?tr('hintStructErr',{count:errors.length}):!info?tr('hintNoInfo'):rightsErrors.length?rightsErrors[0]:!$('poseConfirmed').checked?tr('hintNoPose'):!previewReady?tr('hintNoPreview'):tr('hintReady');
+  $('exportHint').textContent=busy?tr('hintBusy'):!current?tr('hintNoModel'):errors.length?tr('hintStructErr',{count:errors.length}):rightsErrors.length?rightsErrors[0]:!previewReady?tr('hintNoPreview'):tr('hintReady');
 }
 function renderReport(extra=[]){
   const target=$('report');target.replaceChildren();
@@ -292,7 +291,7 @@ $('convertButton').addEventListener('click',async()=>{
     const {meta,rights}=licenseInputs();
     const promoteSkinnedMeshToRoot=$('promoteRootMesh').checked;
     const materialMode=$('materialMode').value;
-    const output=convert(current.parsed,{map,expressions,meta,rights,poseConfirmed:$('poseConfirmed').checked,promoteSkinnedMeshToRoot,materialMode,lang:currentLang});
+    const output=convert(current.parsed,{map,expressions,meta,rights,poseConfirmed:true,promoteSkinnedMeshToRoot,materialMode,lang:currentLang});
     const gltf=await readScene(output.bytes,true);if(request!==revision||version!==editVersion){disposeObject(gltf.scene);if(request===revision)statusKey('stChanged');return;}
     if(!gltf.userData.vrm)throw new Error(tr('stVrmUnrecognized'));
     const missing=REQUIRED.filter(k=>!gltf.userData.vrm.humanoid.getRawBoneNode(k));if(missing.length)throw new Error(tr('stVrmMissingBones')+missing.join(', '));

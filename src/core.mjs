@@ -158,10 +158,9 @@ function applyMToonMaterials(json){
   if(updated)json.extensionsUsed=[...new Set([...(json.extensionsUsed??[]),'VRMC_materials_mtoon'])];
   return updated;
 }
-export function convert(parsed,{map,expressions={},meta,rights,poseConfirmed=false,promoteSkinnedMeshToRoot=false,materialMode='preserve',lang='en'}) {
+export function convert(parsed,{map,expressions={},meta={},rights={},poseConfirmed=true,promoteSkinnedMeshToRoot=false,materialMode='preserve',lang='en'}) {
   const inspection=inspect(parsed.json,lang),errors=[...inspection.errors,...validateMap(parsed.json,map,lang)];
-  if(!poseConfirmed)errors.push(t(lang,'errPoseRequired'));
-  if(!meta?.name?.trim()||!meta.authors?.length||meta.authors.some(a=>!a.trim()))errors.push(t(lang,'errMetaRequired'));
+  if(poseConfirmed===false)errors.push(t(lang,'errPoseRequired'));
   errors.push(...validateRights(meta,rights,lang));
   if(errors.length)throw new Error([...new Set(errors)].join('\n'));
   const json=JSON.parse(JSON.stringify(parsed.json));

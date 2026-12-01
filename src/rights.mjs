@@ -9,6 +9,18 @@ export const CHOICES={
   creditNotation:['required','unnecessary']
 };
 export const BOOLEAN_RIGHTS=['allowRedistribution','allowExcessivelyViolentUsage','allowExcessivelySexualUsage','allowPoliticalOrReligiousUsage','allowAntisocialOrHateUsage'];
+export const RESTRICTIVE_DEFAULTS={
+  avatarPermission:'onlyAuthor',
+  commercialUsage:'personalNonProfit',
+  modification:'prohibited',
+  creditNotation:'required',
+  allowRedistribution:false,
+  allowExcessivelyViolentUsage:false,
+  allowExcessivelySexualUsage:false,
+  allowPoliticalOrReligiousUsage:false,
+  allowAntisocialOrHateUsage:false
+};
+
 export function sourceNotices(json){
   const found=[];
   if(typeof json.asset?.copyright==='string'&&json.asset.copyright.trim())found.push({path:'asset.copyright',text:json.asset.copyright});
@@ -25,33 +37,39 @@ export function sourceNotices(json){
   for(const [type,items]of Object.entries({nodes:json.nodes,meshes:json.meshes,materials:json.materials,images:json.images}))for(let i=0;i<(items?.length??0)&&found.length<40;i++)visit(items[i].extras,`${type}[${i}].extras`);
   return found;
 }
+
 export function validateRights(meta={},rights={},lang='en'){
   meta??={};rights??={};
   const errors=[];
-  if(!['owner','authorized'].includes(rights.role))errors.push(t(lang,'errRole'));
-  if(!rights.basis?.trim())errors.push(t(lang,'errBasis'));
-  if(rights.role==='authorized'&&!rights.authority?.trim())errors.push(t(lang,'errAuthority'));
-  if(rights.rightsConfirmed!==true)errors.push(t(lang,'errRightsConf'));
-  if(rights.originalTermsConfirmed!==true)errors.push(t(lang,'errOrigTerms'));
-  if(rights.termsAccepted!==true||rights.policyVersion!==POLICY_VERSION)errors.push(t(lang,'errTermsAcc'));
-  for(const [key,values]of Object.entries(CHOICES))if(!values.includes(meta[key]))errors.push(t(lang,'errChooseChoice',{key}));
-  for(const key of BOOLEAN_RIGHTS)if(typeof meta[key]!=='boolean')errors.push(t(lang,'errChooseBool',{key}));
+  if(['user','unknown'].includes(rights.role))errors.push(t(lang,'errRole'));
+  for(const [key,values]of Object.entries(CHOICES))if(meta[key]!==undefined&&meta[key]!==''&&!values.includes(meta[key]))errors.push(t(lang,'errChooseChoice',{key}));
+  for(const key of BOOLEAN_RIGHTS)if(meta[key]!==undefined&&typeof meta[key]!=='boolean')errors.push(t(lang,'errChooseBool',{key}));
   for(const key of ['otherLicenseUrl'])if(meta[key]){try{if(!['http:','https:'].includes(new URL(meta[key]).protocol))throw new Error();}catch{errors.push(t(lang,'errBadUrl'));}}
   return errors;
 }
-export function buildLicenseMeta(source,meta,rights,lang='en'){
+
+export function buildLicenseMeta(source,meta={},rights={},lang='en'){
+  meta??={};rights??={};
   const errors=validateRights(meta,rights,lang);if(errors.length)throw new Error(errors.join('\n'));
   const original=typeof source.asset?.copyright==='string'?source.asset.copyright.trim():'';
   const extra=meta.copyrightInformation?.trim()??'';
   const copyrightInformation=[...new Set([original,extra].filter(Boolean))].join('\n');
-  const result={name:meta.name.trim(),authors:meta.authors.map(a=>a.trim()),licenseUrl:VRM_LICENSE_URL};
-  for(const key of [...Object.keys(CHOICES),...BOOLEAN_RIGHTS])result[key]=meta[key];
+  const authors=(meta.authors??[]).map(a=>a.trim()).filter(Boolean);
+  const result={
+    name:meta.name?.trim()||'Converted Avatar',
+    authors:authors.length?authors:['Author not specified'],
+    licenseUrl:VRM_LICENSE_URL
+  };
+  for(const key of Object.keys(CHOICES))result[key]=CHOICES[key].includes(meta[key])?meta[key]:RESTRICTIVE_DEFAULTS[key];
+  for(const key of BOOLEAN_RIGHTS)result[key]=typeof meta[key]==='boolean'?meta[key]:RESTRICTIVE_DEFAULTS[key];
   if(copyrightInformation)result.copyrightInformation=copyrightInformation;
+  const notices=sourceNotices(source).map(n=>`${n.path}: ${n.text}`);
+  const basisText=rights.basis?.trim()||'Local user conversion with default restrictive VRM output terms (no custom basis entered).';
   const record=[
     'Source rights / original terms (user supplied; not independently verified):',
-    rights.basis.trim(),
+    basisText,
     ...(rights.authority?.trim()?['Authority to configure VRM terms:',rights.authority.trim()]:[]),
-    ...sourceNotices(source).map(n=>`${n.path}: ${n.text}`),
+    ...notices,
     'Conversion does not create or enlarge rights. Original terms and third-party rights remain applicable. See source terms for the full scope.'
   ].join('\n');
   result.thirdPartyLicenses=record;
