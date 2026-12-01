@@ -1,34 +1,131 @@
-import {POLICY_VERSION} from './rights.mjs';
-export const legalPages={
-  'terms.html':{title:'私人測試使用條款',body:`
-<p class="legal-notice">本版僅供受邀私人測試，免費使用，未對公眾開放。文件版本 ${POLICY_VERSION}。這些條款不授予你第三方模型的權利，也不是法律意見。</p>
-<h2>服務與聯絡</h2><p>Avatar Forge 是由邀請你參與測試的專案持有人管理的獨立技術原型，並非 Khronos、VRM Consortium 或 pixiv 的官方產品、認證或保證。問題、權利主張與隱私請求，請透過邀請你測試的原聯絡管道通知專案持有人；本測試版沒有另設公開客服表單。請先提供版本、問題與必要依據，不要直接傳送模型、機密合約或身分證件。正式公開前，須另行確定對外營運者身分及專用聯絡方式。</p>
-<h2>使用範圍與費用</h2><p>本版提供已有骨架人形 GLB 的預覽、對應、檢查與 VRM 1.0 輸出。不收轉換費、不要求付費 API、不提供交易或付款。網站沒有就接受 GLB 或輸出 VRM 向你收取格式權利金；這只描述本站收費方式，不是對任何權利人的專利、商標或其他權利作保證。你仍可能須依原模型或其他服務的條款取得許可或支付費用。</p>
-<h2>模型權利與輸出條件</h2><p>載入檔案不會把模型所有權或著作權移轉給本站。你必須對模型、貼圖、配件及其他素材具有完成相應處理的權限。買到、下載或獲准使用模型，不當然包含轉換、重新設定使用條件或再發布權限。</p><p>私人測試版僅允許「能就全部素材設定輸出條件的權利人」或「取得明確相應授權者」建立 VRM；未確認者可預覽，但不輸出。你應查閱原條款，明確選擇輸出條件並記錄依據。聲明、勾選、填寫原網址與網站的格式驗證，均不構成本站確認你有權授權。</p><p>VRM 的標準授權欄位及你選擇的條件可能影響後續使用者。不得藉轉檔擅自擴大、刪除、縮減或重新定義他人的權利；應保留作者、署名、原條款及其他必要告知。若原條款無法正確表達、與 VRM 條件衝突，或你不確定授權範圍，請停止輸出並向原權利人確認。本站不替你重新授權，也不保證加入網址就能解決條款衝突。</p>
-<h2>禁止用途</h2><p>不得利用本站規避有效保護措施、偽造權利來源、移除應保留的署名，或誘導他人將無權使用的模型公開散布。輸出條件即使選「允許」，也不表示任何內容、用途或散布行為因此合法。模型分享、商用、真人肖像及其他第三方權利仍須另行確認。</p>
-<h2>本機處理與下載</h2><p>目前轉換程式不將模型內容、權利文字或勾選紀錄傳送至模型處理伺服器。輸出檔案及下載報告可能含作者、來源、原始版權文字、權利依據、設定與你確認的文件版本，分享前請自行檢查。外部連結與主機平台的連線／登入處理，詳見隱私說明。</p>
-<h2>功能限制與責任</h2><p>請保留原檔。本版不自動綁骨架、修正 A-pose／方向／單位、不建立缺少的嘴型或物理，也不保證所有模型、瀏覽器、裝置或目標軟體都能正常使用。成功通過結構與載入器檢查，不是官方認證、權利審查、專利自由實施結論，亦不代表動作與外觀已在你的軟體驗證。請自行測試後再使用於正式作品。</p><p>本原型依現況提供，沒有持續可用、特定效果或全面不侵權的保證；免費不代表無法律責任。依法不得排除或限制的責任、權利及救濟，不因本條款而被排除。若有損害或爭議，仍依實際事實及適用法律處理，本站不主張以一句免責文字排除全部責任。</p>
-<h2>條款確認與變更</h2><p>你可先閱讀條款、預覽與檢查；建立輸出前，需勾選本版確認。確認只留在當前頁面記憶體與你自行下載的報告，沒有送出伺服器存證，不能當作權利人授權證明。更換模型或重新整理後須重新確認；修改來源、作者或輸出條件時，權利確認會重設。本版不以沉默、預勾或回溯變更方式取得新的模型權利。</p><p>其他軟體或模型的有效授權仍各自適用。若未來加入帳號、雲端處理、分析、收費或公開分享，需在啟用前另行更新說明與相應流程。</p>`},
-  'privacy.html':{title:'私人測試隱私說明',body:`
-<p class="legal-notice">版本 ${POLICY_VERSION}。本說明描述目前原型的實際資料流；不將「模型不上傳」擴大解讀為整個網路服務完全沒有連線紀錄。</p>
-<h2>誰負責與如何聯絡</h2><p>本私人原型由邀請你測試的專案持有人管理。隱私、資料或權利問題，請透過原私人邀請管道聯絡；不要為了詢問先傳送模型或敏感資料。正式公開前須確定對外營運者、適用服務商政策及專用聯絡管道。</p>
-<h2>模型、填寫文字與勾選</h2><p>你選擇的 GLB、解析出的模型資料、作者、版權、來源、授權依據、輸出條件、姿勢與條款確認，均由頁面在你裝置的瀏覽器記憶體處理。本版沒有將這些內容上傳的 API、伺服器模型儲存、遠端 AI 分析或訓練功能，也不將模型網址拿去自動下載。</p><p>本版未使用應用程式自己的 cookie、localStorage 或 IndexedDB 保存模型與確認，未加入廣告、流量分析或遠端錯誤回報 SDK。頁面上的錯誤訊息也沒有由轉換程式自動回傳。</p>
-<h2>保存時間與本機輸出</h2><p>目前模型與設定供本次頁面工作使用；更換模型、重新整理或離開頁面後，程式不另存工作階段，記憶體實際回收由瀏覽器管理。這不是保證作業系統、瀏覽器快取、延伸套件或你自己的同步／備份完全沒有任何資料。</p><p>點下載時，瀏覽器會在你的裝置儲存 VRM 或 JSON 報告。VRM 會包含作者、原版權、權利依據與輸出條件；報告另含檔名、時間、確認版本與使用者聲明。這些檔案由你管理，網站不替你上傳或公開。權利依據請填必要摘要，勿填身分證、付款資料、私密通訊全文或機密合約。</p>
-<h2>主機平台與登入</h2><p>開啟網站時，託管平台及網路服務可能處理 IP、請求時間、路徑、瀏覽器／裝置資訊、安全及必要存取紀錄。此站目前採私人存取，平台可能要求平台帳戶登入、使用必要 cookie 並檢查權限；轉換程式沒有自己的註冊或帳戶資料庫。平台處理與可能的跨境傳輸依你適用的平台政策及設定，不等於模型被上傳。</p><p>目前尚未取得主機端各項紀錄的完整保存期限、處理地區及可存取範圍；本站不虛構這些期限，也不承諾主機完全不留紀錄。正式公開前應補齊供應商查核。若你不能接受此不確定性，請先不要使用託管版，可向專案持有人了解本機版本。</p>
-<h2>外部連結與聯絡資料</h2><p>模型來源網址只是文字，不會由轉換程式自動開啟；你主動點擊官方文件、授權或其他外部連結時，瀏覽器將連線至該服務，適用對方政策。若你主動聯絡專案持有人，對方會收到你經該聯絡管道提供的資料；請只提供處理問題所需內容，保存／刪除等需求可由同一管道提出。本站不主張取得模型訓練或公開使用權。</p>
-<h2>你的選擇</h2><p>你可不載入模型、不提供作者與權利文字，仍可閱讀說明；缺少必要資料時無法輸出。若已下載檔案，需由你在本機與備份位置自行管理；若涉及託管平台資料，可經適用的平台權利請求管道提出，專案持有人能處理的範圍須依實際可存取資料確認。未來若變更資料流，須先更新本說明，不以本次確認作為新增蒐集或其他用途的概括同意。</p>`},
-  'licenses.html':{title:'開源元件與模型授權聲明',body:`
-<p class="legal-notice">版本 ${POLICY_VERSION}。網站程式元件、檔案格式、示範模型與使用者模型的權利彼此獨立。</p>
-<h2>瀏覽器程式元件</h2><p>Three.js 與 pixiv three-vrm 相關實際打包元件採 MIT。網站附上各打包套件的名稱、版本、來源與完整授權文字。MIT 所授權的是相應軟體，並不讓你的模型變成 MIT，也不是所有專利或第三方權利的全面保證。</p><p><a href="./THIRD-PARTY-LICENSES.txt">閱讀瀏覽器打包元件完整授權</a> · <a href="./runtime-components.json">閱讀打包元件清單</a></p>
-<h2>開發與測試工具</h2><p>esbuild（MIT）用於建置，Khronos glTF validator（Apache 2.0）用於開發測試，兩者不會作為本網站轉換程式傳送到使用者瀏覽器。它們的完整授權及存在的 NOTICE 另附，供原始碼使用者查閱。檢查工具的使用不等於 Khronos 認證。</p><p><a href="./DEVELOPMENT-LICENSES.txt">閱讀開發與測試工具授權</a></p>
-<h2>範例模型</h2><p>Forge Robot 是本專案以程式生成的簡單範例，不使用第三方角色、貼圖或模型資產。本專案將可授予的相關權利依 CC0 1.0 提供；若有法律不能放棄或本專案未持有的權利，仍依適用法律及 CC0 條款處理。範例條件不適用於你自己的模型。</p><p><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0 官方文件</a></p>
-<h2>使用者模型與原條款</h2><p>GLB、VRM、副檔名或檔案內文字，不能單獨證明你具有權利。網站會保留原 GLB 的 asset.copyright 與原資料，並將可辨識的權利文字、你填的依據及網址附入輸出。自動擷取可能不完整，來源文字也可能不真實，仍須查閱完整原條款。</p><p>VRM 1.0 的標準 licenseUrl 固定指向 VRM Public License；其他原條款使用 otherLicenseUrl 及 thirdPartyLicenses 等欄位記錄。不得因規格需要欄位，就擅自替原權利人選擇新的許可或限制。原條款無法正確表達時應停止輸出。網站沒有把所有模型重新授權給任何人。</p>
-<h2>格式、商標與專利</h2><p>GLB／glTF、VRM、Three.js 及 pixiv 等名稱僅用於辨識相容格式、元件或來源。本原型不是官方產品，沒有主張官方認證、Logo使用資格或完整專利授權。開源程式授權與模型授權不能代替格式專利查核。</p><p><a href="./format-rights.html">閱讀格式權利與費用查核範圍</a></p>`},
-  'format-rights.html':{title:'格式權利與費用查核範圍',body:`
-<p class="legal-notice">查核日期：2026-11-30。這是官方公開文件與目前元件的有限查核，不是跨國專利自由實施（FTO）意見，也不是權利人的個別書面承諾。</p>
-<h2>關於「接受 GLB／輸出 VRM 是否必須按次繳格式權利金」</h2><p>截至本次查閱，未在下列官方公開資料中發現：僅因本原型接受 GLB／輸出 VRM，就必須按檔、按轉換次數向 Khronos 或 VRM Consortium 支付格式權利金的條款。這是「已查資料未見此項要求」，不是「保證全球所有相關專利不存在、已獲授權或永不收費」。本版也未向使用者收取轉換或格式費用。</p>
-<h2>已確認與保留事項</h2><ul><li>Khronos 的檔案格式 Adopter 計畫明列註冊自願，未加入者可依其公開授權條款使用規格與相關工具；計畫本身免費。</li><li>取得規格文件的著作權許可，不等於取得專利或商標權。必要專利互惠安排有參與、範圍及相互授權條件；本專案未聲稱已加入或取得此項保護。</li><li>VRM Consortium 的歷史官方介紹描述格式與標準實作免費公開；目前使用的 three-vrm 元件為 MIT。這些資料不能代替 VRM 1.0 在所有國家、所有實作方式的專利排除結論。</li><li>VRM Public License 是模型內容的授權文件，不是格式專利授權；其條款明確將專利與商標排除於該文件的授權範圍之外。</li><li>本次未作逐國有效專利檢索、請求項比對、侵權法律分析，也未向協會發信或簽署任何協議。專利是否涉及具體實作、地區與行為，仍可能需要專業查核。</li><li>新增自動綁骨架、生成、壓縮、其他編解碼器或外部 API 時，需要重新查核其授權與費用，不能沿用本次結論。</li></ul>
-<h2>官方來源</h2><ul><li><a href="https://www.khronos.org/conformance/adopters/file-format-adopter-program/" target="_blank" rel="noopener noreferrer">Khronos File Format Adopter Program 與 Legal Terms</a></li><li><a href="https://github.com/KhronosGroup/glTF/blob/main/LICENSES/LicenseRef-KhronosSpecCopyright.txt" target="_blank" rel="noopener noreferrer">glTF 規格著作權條款：專利與商標的區別</a></li><li><a href="https://vrm-consortium.org/en/common/pdf/en_release.pdf" target="_blank" rel="noopener noreferrer">VRM Consortium 歷史官方介紹（非最新版本的個別法律承諾）</a></li><li><a href="https://vrm.dev/licenses/1.0/" target="_blank" rel="noopener noreferrer">VRM Public License 1.0</a></li><li><a href="https://github.com/pixiv/three-vrm/blob/dev/LICENSE" target="_blank" rel="noopener noreferrer">three-vrm MIT 授權</a></li></ul>
-<h2>私人測試決定</h2><p>網站仍為私人測試，不將本次查核當作公開經營核准。未來公開或擴大商業用途前，需核對文件版本、營運地區、品牌與主機資料處理，並視實作與規模決定是否取得權利人的個別書面說明及專利專業意見。</p>`}
+import {APP_NAME,APP_VERSION,EDITION_LABEL,POLICY_VERSION,LINKS} from './config.mjs';
+import {LOCALES,LOCALE_NAMES} from './i18n.mjs';
+
+export function legalFilenameForLang(baseFile,lang='en'){
+  if(!LOCALES.includes(lang)||lang==='en')return baseFile;
+  return baseFile.replace(/\.html$/,`.${lang}.html`);
+}
+
+const LEGAL_UI={
+  en:{back:'Back to Converter',ver:`Version ${APP_VERSION} · Policy ${POLICY_VERSION}`,navLabel:'Legal and licensing documents',footer:`Open-Core Public Tool · Not an official Khronos/VRM certification`,htmlLang:'en'},
+  'zh-Hant':{back:'返回轉換工具',ver:`版本 ${APP_VERSION} · 文件版本 ${POLICY_VERSION}`,navLabel:'法律與授權文件',footer:`Open-Core 公開工具 · 非官方格式認證產品`,htmlLang:'zh-Hant'},
+  ja:{back:'変換ツールに戻る',ver:`バージョン ${APP_VERSION} · ポリシー ${POLICY_VERSION}`,navLabel:'規約とライセンス文書',footer:`Open-Core 公開ツール · 非公式プロトタイプ`,htmlLang:'ja'},
+  es:{back:'Volver al conversor',ver:`Versión ${APP_VERSION} · Política ${POLICY_VERSION}`,navLabel:'Documentos legales y de licencia',footer:`Herramienta pública Open-Core · Sin certificación oficial`,htmlLang:'es'},
+  fr:{back:'Retour au convertisseur',ver:`Version ${APP_VERSION} · Politique ${POLICY_VERSION}`,navLabel:'Documents juridiques et licences',footer:`Outil public Open-Core · Sans certification officielle`,htmlLang:'fr'}
 };
-export function renderLegalPage(filename,page){return `<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${page.title} · Avatar Forge</title><link rel="stylesheet" href="./style.css"></head><body><header><a class="brand" href="./">◇ AVATAR <strong>FORGE</strong></a><span class="version">私人測試 0.2</span></header><main class="legal-page"><a href="./">返回轉換工具</a><h1>${page.title}</h1><p class="muted">更新：2026-11-30 · 文件版本 ${POLICY_VERSION}</p><article>${page.body}</article><nav class="legal-links" aria-label="法律與授權文件">${Object.entries(legalPages).map(([file,p])=>`<a href="./${file}"${file===filename?' aria-current="page"':''}>${p.title}</a>`).join('')}</nav></main><footer>AVATAR FORGE <span>獨立私人技術原型 · 非官方產品</span></footer></body></html>`;}
+
+const PAGES_BY_LANG={
+  en:{
+    'terms.html':{title:'Terms of Use',body:`
+<p class="legal-notice">This is the public Open-Core web edition of ${APP_NAME} (v${APP_VERSION}, policy ${POLICY_VERSION}). Single-model browser conversion is free with unlimited runs. See <a href="./pro-license.html">Pro &amp; Commercial License</a> for studio/CLI options. These terms do not grant third-party asset rights and are not legal advice.</p>
+<h2>Service &amp; Contact</h2><p>${APP_NAME} is an independent GLB to VRM 1.0 utility and is not an official product or certification of Khronos, VRM Consortium, or pixiv. For bug reports, rights inquiries, or privacy requests, please use <a href="${LINKS.issues}" target="_blank" rel="noopener noreferrer">GitHub Issues</a> and do not upload restricted models or sensitive personal data.</p>
+<h2>Scope &amp; Open-Core Model</h2><p>This free web core provides local inspection, bone/expression mapping, safe root-mesh promotion, optional MToon 1.0 shading, and VRM 1.0 export. It follows a gentle WinRAR-style licensing model: personal and daily conversions are forever free without limits; commercial pipelines, team seats, or batch CLI tools are offered under <a href="./pro-license.html">Pro &amp; Commercial License</a>. We charge zero format royalties for reading GLB or writing VRM.</p>
+<h2>Model Rights &amp; Output Terms</h2><p>Loading a file never transfers ownership to this project. You must hold valid rights or explicit authorization for every mesh, texture, and accessory before exporting VRM or setting VRM usage terms. Purchasing or downloading a model does not automatically grant relicensing rights.</p>
+<h2>Local Processing &amp; Limitations</h2><p>Models, rights text, and checkboxes stay in your browser memory and are not uploaded. This core edition does not auto-rig unrigged models, fix A-pose, or generate missing blendshapes or spring-bone physics. Always keep backups and test outputs in your target VRM application.</p>`},
+    'privacy.html':{title:'Privacy Policy',body:`
+<p class="legal-notice">Policy ${POLICY_VERSION}. All 3D parsing, inspection, preview, and VRM 1.0 export happen locally inside your browser memory without uploading models.</p>
+<h2>Controller &amp; Contact</h2><p>Maintained via the public repository. Reach out through <a href="${LINKS.issues}" target="_blank" rel="noopener noreferrer">GitHub Issues</a> without attaching confidential contracts or private models.</p>
+<h2>Models, Inputs &amp; Local Storage</h2><p>Selected GLB files, metadata, rights statements, and checkboxes are processed strictly in-memory and never sent to a conversion server, analytics SDK, or AI API. Only if you explicitly click "Save Author &amp; Terms Preset Locally" or switch UI language is that preference stored in your browser's <code>localStorage</code> (never the model file or rights checkboxes), and you can clear it anytime.</p>
+<h2>Static Hosting Logs</h2><p>When accessed via GitHub Pages or another static host, the hosting provider may log standard HTTP requests (IP, timestamp, asset paths) to serve HTML/JS files. You may also run this repository completely offline locally.</p>`},
+    'licenses.html':{title:'Open-Source & Model Licenses',body:`
+<p class="legal-notice">Policy ${POLICY_VERSION}. Software licenses, file format specs, the built-in sample model, and user models are legally distinct.</p>
+<h2>Browser Runtime Components</h2><p>Bundled Three.js and @pixiv/three-vrm packages are MIT-licensed. Full license texts and component manifests generated at build time are available here: <a href="./THIRD-PARTY-LICENSES.txt">THIRD-PARTY-LICENSES.txt</a> · <a href="./runtime-components.json">runtime-components.json</a>.</p>
+<h2>Build &amp; Validation Tools</h2><p>esbuild (MIT) and Khronos glTF-Validator (Apache 2.0) are used only during development/testing and are not shipped to the browser runtime: <a href="./DEVELOPMENT-LICENSES.txt">DEVELOPMENT-LICENSES.txt</a>.</p>
+<h2>Built-in Sample &amp; User Models</h2><p>The procedural Forge Robot sample is provided under CC0 1.0. User models retain their original <code>asset.copyright</code>, extras, and user-supplied rights records; VRM 1.0 <code>licenseUrl</code> points to the VRM Public License while source terms go to <code>otherLicenseUrl</code> and <code>thirdPartyLicenses</code>.</p>`},
+    'format-rights.html':{title:'Format Rights & Royalty Scope',body:`
+<p class="legal-notice">Checked 2026-11-30 against public documentation. This is a limited technical/documentation check, not a global patent Freedom-to-Operate (FTO) opinion.</p>
+<h2>GLB Input / VRM Output Royalties</h2><p>No per-file or per-conversion format royalty requirement was found in the reviewed public Khronos File Format Adopter terms, glTF spec copyright notice, VRM Consortium historical materials, or VRM Public License 1.0. This project charges no format fee. Specification copyright licenses do not grant patent or trademark rights.</p>
+<h2>Official References</h2><ul><li><a href="https://www.khronos.org/conformance/adopters/file-format-adopter-program/" target="_blank" rel="noopener noreferrer">Khronos File Format Adopter Program</a></li><li><a href="https://github.com/KhronosGroup/glTF/blob/main/LICENSES/LicenseRef-KhronosSpecCopyright.txt" target="_blank" rel="noopener noreferrer">glTF Specification Copyright Terms</a></li><li><a href="https://vrm.dev/licenses/1.0/" target="_blank" rel="noopener noreferrer">VRM Public License 1.0</a></li><li><a href="https://github.com/pixiv/three-vrm/blob/dev/LICENSE" target="_blank" rel="noopener noreferrer">three-vrm MIT License</a></li></ul>`},
+    'pro-license.html':{title:'Pro & Commercial License',body:`
+<p class="legal-notice">${APP_NAME} uses an Open-Core + WinRAR model: the open-source web converter is free forever with unlimited conversions; commercial teams and power tools are supported via Pro licenses.</p>
+<h2>Free Open-Core Web Edition</h2><ul><li>100% client-side GLB → VRM 1.0 conversion with unlimited single-file exports and zero model uploads.</li><li>Humanoid bone &amp; expression mapping, safe root-mesh hierarchy fix, optional MToon 1.0 shading, and validation reports.</li></ul>
+<h2>Pro &amp; Commercial Edition (Roadmap &amp; Licensing)</h2><ul><li><strong>Studio / Commercial Team License</strong>: Notice-free / white-label builds and commercial pipeline support.</li><li><strong>Pro Tooling Add-ons</strong>: Headless batch CLI converter, automated rigging bridge, SpringBone physics authoring, and VRMA export.</li></ul>
+<h2>Support or Purchase</h2><p>Visit <a href="${LINKS.proLicense}" target="_blank" rel="noopener noreferrer">Pro License Details</a> or <a href="${LINKS.sponsor}" target="_blank" rel="noopener noreferrer">Sponsor on GitHub</a> to support ongoing development.</p>`}
+  },
+  'zh-Hant':{
+    'terms.html':{title:'使用條款',body:`
+<p class="legal-notice">本工具為公開提供的 Open-Core 網頁核心版（版本 ${APP_VERSION}，文件版本 ${POLICY_VERSION}）。單檔轉換核心免費且不限次數；進階工具與商業授權見 <a href="./pro-license.zh-Hant.html">Pro 與商業授權</a>。本條款不授予第三方模型權利，亦非法律意見。</p>
+<h2>服務與聯絡</h2><p>${APP_NAME} 是獨立維護的 GLB 轉 VRM 1.0 工具，並非 Khronos、VRM Consortium 或 pixiv 官方產品或認證。回報問題或隱私／權利詢問請透過 <a href="${LINKS.issues}" target="_blank" rel="noopener noreferrer">GitHub Issues</a>，勿直接傳送受限模型或敏感個資。</p>
+<h2>Open-Core 模式與模型權利</h2><p>個人與日常轉換永久免費；商業團隊、批次 CLI 或進階工具包請見 <a href="./pro-license.zh-Hant.html">Pro 與商業授權</a>。僅權利人或取得明確授權者可輸出並設定 VRM 條件；購買模型本身不等於具備再授權權利。</p>`},
+    'privacy.html':{title:'隱私說明',body:`
+<p class="legal-notice">版本 ${POLICY_VERSION}。所有 3D 解析與 VRM 1.0 轉換皆在使用者瀏覽器記憶體內完成，不上傳模型。</p>
+<h2>模型資料與本機儲存</h2><p>GLB 模型、來源文字與權利勾選均不傳送到後端伺服器，亦不含追蹤分析或廣告 SDK。僅在你主動點選「記住作者與常用輸出條件」或切換介面語系時，才會將該偏好存於瀏覽器 <code>localStorage</code>（不含模型檔案與權利勾選），並可隨時清除。</p>
+<h2>靜態主機紀錄</h2><p>透過 GitHub Pages 等靜態託管平台開啟時，平台僅會依其政策處理標準網頁資產 HTTP 連線紀錄。</p>`},
+    'licenses.html':{title:'開源元件與模型授權聲明',body:`
+<p class="legal-notice">版本 ${POLICY_VERSION}。網頁程式元件、檔案格式、範例模型與使用者模型權利彼此獨立。</p>
+<h2>開源套件與範例</h2><p>瀏覽器打包之 Three.js 與 @pixiv/three-vrm 採 MIT 授權：<a href="./THIRD-PARTY-LICENSES.txt">THIRD-PARTY-LICENSES.txt</a> · <a href="./runtime-components.json">runtime-components.json</a>。開發期工具（esbuild、gltf-validator）見 <a href="./DEVELOPMENT-LICENSES.txt">DEVELOPMENT-LICENSES.txt</a>。內建範例模型為 CC0 1.0。</p>`},
+    'format-rights.html':{title:'格式權利與費用查核範圍',body:`
+<p class="legal-notice">查核日期：2026-11-30。為公開官方文件有限查核，非全球專利 FTO 法律意見。</p>
+<h2>格式權利金查核摘要</h2><p>依 Khronos Adopter 公開條款、glTF 規格著作權、VRM Consortium 公開介紹與 VRM Public License 1.0，未見僅因接受 GLB／輸出 VRM 而須按次繳納格式權利金之條款，本工具亦不收格式費。規格著作權授權不等同專利或商標授權。</p>`},
+    'pro-license.html':{title:'Pro 與商業授權',body:`
+<p class="legal-notice">${APP_NAME} 採用 Open-Core ＋ WinRAR 授權模式：GitHub 公開核心網頁版永久免費且不限轉換次數；商業團隊授權與進階工具採付費支持。</p>
+<h2>免費核心版與 Pro 規劃</h2><ul><li><strong>免費網頁核心版</strong>：100% 瀏覽器離線轉換、不限次數、骨架與表情對應、非根節點蒙皮修復、MToon 1.0 選項。</li><li><strong>Pro / 商業授權</strong>：工作室無提醒客製版、批次 CLI 工具、自動綁骨橋接、SpringBone 物理編輯與 VRMA 匯出。</li></ul>
+<p>前往 <a href="${LINKS.proLicense}" target="_blank" rel="noopener noreferrer">Pro 授權詳情</a> 或 <a href="${LINKS.sponsor}" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a> 支持開發。</p>`}
+  },
+  ja:{
+    'terms.html':{title:'利用規約',body:`
+<p class="legal-notice">${APP_NAME} の公開 Open-Core Web 版（v${APP_VERSION}、ポリシー ${POLICY_VERSION}）です。単体変換は回数無制限で無料です。商用・CLI 機能は <a href="./pro-license.ja.html">Pro・商用ライセンス</a> をご覧ください。</p>
+<h2>サービス・連絡先・権利</h2><p>本ツールは独立した非公式ツールであり、Khronos・VRM Consortium・pixiv の認定製品ではありません。ご連絡は <a href="${LINKS.issues}" target="_blank" rel="noopener noreferrer">GitHub Issues</a> までお願いします。モデルの著作権者または明示的許諾を得た場合のみ VRM を出力・条件設定できます。</p>`},
+    'privacy.html':{title:'プライバシーポリシー',body:`
+<p class="legal-notice">ポリシー ${POLICY_VERSION}。すべての解析と VRM 1.0 変換はブラウザメモリ内で完結し、モデルは送信されません。</p>
+<h2>ローカル保存とアクセスログ</h2><p>広告・アクセス解析は含まれません。「プリセット保存」または言語切替を操作した場合のみブラウザの <code>localStorage</code> に設定（モデル本体や権利チェックを除く）を保存します。GitHub Pages 等の静的ホスティングの通常通信ログについてはホスティング元の規約が適用されます。</p>`},
+    'licenses.html':{title:'OSS・モデルライセンス',body:`
+<p class="legal-notice">ポリシー ${POLICY_VERSION}。ソフトウェアライセンスとユーザーモデルの権利は独立しています。</p>
+<p>Three.js および @pixiv/three-vrm は MIT ライセンスです：<a href="./THIRD-PARTY-LICENSES.txt">THIRD-PARTY-LICENSES.txt</a> · <a href="./runtime-components.json">runtime-components.json</a>。開発ツールは <a href="./DEVELOPMENT-LICENSES.txt">DEVELOPMENT-LICENSES.txt</a> をご参照ください。</p>`},
+    'format-rights.html':{title:'フォーマット権利確認範囲',body:`
+<p class="legal-notice">2026-11-30 時点の公開文書確認に基づく情報であり、法的助言ではありません。</p>
+<p>Khronos File Format Adopter 規約・glTF 仕様著作権・VRM Public License 1.0 の公開範囲において、GLB 読込や VRM 出力のみに対する都度ロイヤリティ規定は確認されていません。仕様著作権の許諾は特許・商標許諾とは異なります。</p>`},
+    'pro-license.html':{title:'Pro・商用ライセンス',body:`
+<p class="legal-notice">${APP_NAME} は Open-Core ＋ WinRAR モデルを採用しています。Web コア版は個人利用永久無料、商用チーム利用や一括 CLI ツールは Pro ライセンスで提供予定です。</p>
+<p>詳細は <a href="${LINKS.proLicense}" target="_blank" rel="noopener noreferrer">Pro ライセンス案内</a> または <a href="${LINKS.sponsor}" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a> をご覧ください。</p>`}
+  },
+  es:{
+    'terms.html':{title:'Términos de uso',body:`
+<p class="legal-notice">Edición web pública Open-Core de ${APP_NAME} (v${APP_VERSION}, política ${POLICY_VERSION}). Conversión individual gratuita e ilimitada. Consulta <a href="./pro-license.es.html">Licencia Pro y Comercial</a>.</p>
+<h2>Servicio y derechos</h2><p>Herramienta independiente sin afiliación oficial con Khronos, VRM Consortium o pixiv. Contacto vía <a href="${LINKS.issues}" target="_blank" rel="noopener noreferrer">GitHub Issues</a>. Solo exporta VRM si posees derechos o permiso explícito sobre todos los recursos.</p>`},
+    'privacy.html':{title:'Política de privacidad',body:`
+<p class="legal-notice">Política ${POLICY_VERSION}. Todo el análisis y la conversión VRM 1.0 ocurren en memoria del navegador sin subir archivos.</p>
+<p>Sin rastreadores ni anuncios. Solo los ajustes de idioma o preset de autor (si los guardas explícitamente) usan <code>localStorage</code>. Los alojamientos estáticos como GitHub Pages pueden registrar solicitudes HTTP estándar de archivos estáticos.</p>`},
+    'licenses.html':{title:'Licencias OSS y modelos',body:`
+<p class="legal-notice">Política ${POLICY_VERSION}.</p>
+<p>Componentes MIT: <a href="./THIRD-PARTY-LICENSES.txt">THIRD-PARTY-LICENSES.txt</a> · <a href="./runtime-components.json">runtime-components.json</a>. Herramientas de desarrollo: <a href="./DEVELOPMENT-LICENSES.txt">DEVELOPMENT-LICENSES.txt</a>. El modelo de ejemplo está bajo CC0 1.0.</p>`},
+    'format-rights.html':{title:'Alcance de derechos de formato',body:`
+<p class="legal-notice">Revisado el 2026-11-30 sobre documentación pública. No constituye opinión legal ni FTO de patentes.</p>
+<p>No se hallaron regalías por archivo al leer GLB o exportar VRM en los términos públicos revisados de Khronos o VRM. El copyright de especificaciones no implica licencia de patentes ni marcas.</p>`},
+    'pro-license.html':{title:'Licencia Pro y Comercial',body:`
+<p class="legal-notice">${APP_NAME} sigue un modelo Open-Core + WinRAR: web gratuita ilimitada para uso personal; licencias comerciales y CLI por lotes en edición Pro.</p>
+<p>Más detalles en <a href="${LINKS.proLicense}" target="_blank" rel="noopener noreferrer">Licencia Pro</a> o <a href="${LINKS.sponsor}" target="_blank" rel="noopener noreferrer">Patrocinar en GitHub</a>.</p>`}
+  },
+  fr:{
+    'terms.html':{title:'Conditions d’utilisation',body:`
+<p class="legal-notice">Édition web publique Open-Core de ${APP_NAME} (v${APP_VERSION}, politique ${POLICY_VERSION}). Conversions unitaires gratuites et illimitées. Voir <a href="./pro-license.fr.html">Licence Pro &amp; Commerciale</a>.</p>
+<h2>Service et droits</h2><p>Outil indépendant sans certification officielle de Khronos, VRM Consortium ou pixiv. Contact via <a href="${LINKS.issues}" target="_blank" rel="noopener noreferrer">GitHub Issues</a>. N’exportez un VRM que si vous détenez les droits ou une autorisation explicite sur l’ensemble des ressources.</p>`},
+    'privacy.html':{title:'Politique de confidentialité',body:`
+<p class="legal-notice">Politique ${POLICY_VERSION}. L’analyse et la conversion VRM 1.0 s’exécutent entièrement dans votre navigateur sans envoi serveur.</p>
+<p>Aucun traceur ni publicité. Seule la préférence de langue ou le préréglage d’auteur enregistré volontairement utilise <code>localStorage</code>. L’hébergeur statique (ex. GitHub Pages) peut journaliser les requêtes HTTP standards des ressources web.</p>`},
+    'licenses.html':{title:'Licences OSS et modèles',body:`
+<p class="legal-notice">Politique ${POLICY_VERSION}.</p>
+<p>Composants MIT : <a href="./THIRD-PARTY-LICENSES.txt">THIRD-PARTY-LICENSES.txt</a> · <a href="./runtime-components.json">runtime-components.json</a>. Outils de build : <a href="./DEVELOPMENT-LICENSES.txt">DEVELOPMENT-LICENSES.txt</a>. Le modèle d’exemple est sous CC0 1.0.</p>`},
+    'format-rights.html':{title:'Portée des droits de format',body:`
+<p class="legal-notice">Vérification documentaire du 2026-11-30. Ne constitue pas un avis juridique ou FTO sur brevets.</p>
+<p>Aucune redevance par fichier pour la lecture GLB ou l’export VRM n’a été relevée dans les documents publics Khronos ou VRM consultés. Le droit d’auteur des spécifications n’accorde pas de licence de brevet ou de marque.</p>`},
+    'pro-license.html':{title:'Licence Pro & Commerciale',body:`
+<p class="legal-notice">${APP_NAME} adopte un modèle Open-Core + WinRAR : cœur web gratuit et illimité ; licences commerciales et outils CLI en édition Pro.</p>
+<p>Voir <a href="${LINKS.proLicense}" target="_blank" rel="noopener noreferrer">Détails Licence Pro</a> ou <a href="${LINKS.sponsor}" target="_blank" rel="noopener noreferrer">Soutenir sur GitHub</a>.</p>`}
+  }
+};
+
+export function getLegalPages(lang='en'){
+  return PAGES_BY_LANG[LOCALES.includes(lang)?lang:'en'];
+}
+
+export const legalPages=PAGES_BY_LANG.en;
+
+export function renderLegalPage(filename,page,lang='en'){
+  const code=LOCALES.includes(lang)?lang:'en';
+  const ui=LEGAL_UI[code];
+  const pages=getLegalPages(code);
+  const backHref=code==='en'?'./':`./index.${code}.html`;
+  const langSwitcher=LOCALES.map(l=>`<a href="./${legalFilenameForLang(filename,l)}"${l===code?' aria-current="page"':''}>${LOCALE_NAMES[l]}</a>`).join('');
+  return `<!doctype html><html lang="${ui.htmlLang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${page.title} · ${APP_NAME}</title><link rel="stylesheet" href="./style.css"></head><body><header><a class="brand" href="${backHref}">◇ AVATAR <strong>FORGE</strong></a><span class="version">${EDITION_LABEL}</span></header><main class="legal-page"><div class="legal-lang-bar" aria-label="Language">${langSwitcher}</div><a href="${backHref}">${ui.back}</a><h1>${page.title}</h1><p class="muted">${ui.ver}</p><article>${page.body}</article><nav class="legal-links" aria-label="${ui.navLabel}">${Object.entries(pages).map(([file,p])=>`<a href="./${legalFilenameForLang(file,code)}"${file===filename?' aria-current="page"':''}>${p.title}</a>`).join('')}</nav></main><footer>AVATAR FORGE <span>${ui.footer}</span></footer></body></html>`;
+}

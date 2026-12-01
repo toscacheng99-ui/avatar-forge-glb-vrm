@@ -3,3 +3,19 @@ dist/
 *.tar.gz
 .execution-profile.json
 test-results/
+
+# Keep user assets, local credentials and test downloads out of source control.
+*.glb
+*.gltf
+*.vrm
+*.vrma
+*.fbx
+*.blend
+*.blend1
+*.zip
+*.log
+.env
+.env.*
+!.env.example
+downloads/
+playwright-report/
