@@ -1,5 +1,6 @@
 import {build} from 'esbuild';
 import {mkdir,copyFile,writeFile,readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {createDemo} from '../src/demo.mjs';
 import {getLegalPages,legalFilenameForLang,renderLegalPage} from '../src/legal-content.mjs';
 import {APP_NAME,APP_VERSION,SITE_URL} from '../src/config.mjs';
@@ -8,12 +9,15 @@ import {SEO_PAGES,indexFilenameForLang,renderLocalizedIndexHtml,renderSeoPageHtm
 await mkdir('dist',{recursive:true});
 const output=await build({entryPoints:['src/app.mjs'],bundle:true,format:'esm',minify:true,outfile:'dist/app.js',target:['chrome110','firefox115','safari16.4'],legalComments:'eof',metafile:true});
 await copyFile('src/style.css','dist/style.css');
+const shortHash=async file=>createHash('sha256').update(await readFile(file)).digest('hex').slice(0,8);
+const jsVer=await shortHash('dist/app.js'),cssVer=await shortHash('dist/style.css');
+const bustAssets=html=>html.replaceAll('./style.css',`./style.css?v=${cssVer}`).replaceAll('./app.js',`./app.js?v=${jsVer}`);
 const baseHtml=await readFile('src/index.html','utf8');
 for(const lang of LOCALES){
-  await writeFile('dist/'+indexFilenameForLang(lang),renderLocalizedIndexHtml(baseHtml,lang));
+  await writeFile('dist/'+indexFilenameForLang(lang),bustAssets(renderLocalizedIndexHtml(baseHtml,lang)));
 }
 for(const page of SEO_PAGES){
-  await writeFile('dist/'+page.file,renderSeoPageHtml(baseHtml,page));
+  await writeFile('dist/'+page.file,bustAssets(renderSeoPageHtml(baseHtml,page)));
 }
 await writeFile('dist/sitemap.xml',buildSitemapXml());
 await writeFile('dist/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${SITE_URL.replace(/\/+$/,'')}/sitemap.xml\n`);
@@ -35,7 +39,7 @@ for(const pkg of ['esbuild','gltf-validator']){const {manifest,text}=await notic
 await writeFile('dist/DEVELOPMENT-LICENSES.txt',development);
 for(const lang of LOCALES){
   for(const [file,page]of Object.entries(getLegalPages(lang))){
-    await writeFile('dist/'+legalFilenameForLang(file,lang),renderLegalPage(file,page,lang));
+    await writeFile('dist/'+legalFilenameForLang(file,lang),bustAssets(renderLegalPage(file,page,lang)));
   }
 }
 await writeFile('dist/_headers',`/*\n  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n`);
