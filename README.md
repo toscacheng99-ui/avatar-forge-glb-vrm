@@ -1,6 +1,6 @@
-# Avatar Forge · GLB → VRM 1.0 Converter
+# PureLoom · GLB → VRM 1.0 Converter
 
-Created and owned by **AVATAR FORGE** (`© 2026 AVATAR FORGE`).  
+Created and owned by **PURELOOM** (`© 2026 PURELOOM`).  
 A 100% client-side, privacy-first **GLB to VRM 1.0** converter built with `three` and `@pixiv/three-vrm`, distributed under an **Open-Core + WinRAR-style** model.
 
 **UI Languages**: English (default), 繁體中文, 日本語, Español, Français.
@@ -23,7 +23,7 @@ A 100% client-side, privacy-first **GLB to VRM 1.0** converter built with `three
 
 ## ♥ Support Ad-Free Operations ($0.99 / Conversion)
 
-**AVATAR FORGE** runs ad-free without locking your workflow. If you find this tool helpful, please consider supporting **$0.99 USD per conversion** to help keep the website running smoothly without ads:
+**PURELOOM** runs ad-free without locking your workflow. If you find this tool helpful, please consider supporting **$0.99 USD per conversion** to help keep the website running smoothly without ads:
 - **GitHub Sponsors**: https://github.com/sponsors/toscacheng99-ui
 - **Solana (SOL / USDC — Solana network ONLY)**: `2mUuDFyFwNi25Qv3JpM8d29FkHMQGreqvR4MvHqQMmkb` ([Verify on Solscan](https://solscan.io/account/2mUuDFyFwNi25Qv3JpM8d29FkHMQGreqvR4MvHqQMmkb))
   - ⚠️ Please send **ONLY on the Solana network** (do not use ERC-20 or BEP-20).

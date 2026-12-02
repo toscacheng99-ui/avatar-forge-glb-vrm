@@ -103,7 +103,7 @@ export function getExpressionLabels(lang='en'){
 
 export const TRANSLATIONS={
   en:{
-    pageTitle:'Avatar Forge · GLB to VRM 1.0',
+    pageTitle:'PureLoom · GLB to VRM 1.0',
     pageDesc:'Free Open-Core GLB to VRM 1.0 converter. Inspect humanoid bones, fix skinned mesh hierarchy, apply MToon shading, and export locally without uploading models.',
     headerPrivacy:'Free Local Converter · No Uploads',
     editionLabel:'Free Core 1.0',
@@ -266,7 +266,7 @@ export const TRANSLATIONS={
     navLicenses:'Open-Source & Model Licenses',
     navFormatRights:'Format Rights Scope',
     navProLicense:'Pro & Commercial License',
-    footerTag:'This website and its brand assets are created by and belong to AVATAR FORGE.',
+    footerTag:'This website and its brand assets are created by and belong to PURELOOM.',
     // Dynamic status / errors / report
     stReading:'Reading and inspecting locally…',
     stDemoLoaded:'Sample avatar loaded. It is an original T-pose humanoid; confirm pose to test conversion.',
@@ -360,8 +360,8 @@ export const TRANSLATIONS={
     toolsNavHeading:'Workflows:'
   },
   'zh-Hant':{
-    pageTitle:'Avatar Forge · GLB 轉 VRM 1.0',
-    pageDesc:'Avatar Forge 免費 Open-Core GLB 轉 VRM 1.0 工具。在瀏覽器內檢查人形骨架、修復蒙皮階層、選用 MToon 材質並下載，模型全程不上傳。',
+    pageTitle:'PureLoom · GLB 轉 VRM 1.0',
+    pageDesc:'PureLoom 免費 Open-Core GLB 轉 VRM 1.0 工具。在瀏覽器內檢查人形骨架、修復蒙皮階層、選用 MToon 材質並下載，模型全程不上傳。',
     headerPrivacy:'免費本機轉換 · 模型不上傳',
     editionLabel:'免費核心 1.0',
     bannerTitle:'個人與日常使用永久免費・不限轉換次數',
@@ -523,7 +523,7 @@ export const TRANSLATIONS={
     navLicenses:'開源與模型授權聲明',
     navFormatRights:'格式權利查核範圍',
     navProLicense:'Pro 與商業授權',
-    footerTag:'本網站及相關品牌與產品資產由 AVATAR FORGE 公司建立並歸其所有。',
+    footerTag:'本網站及相關品牌與產品資產由 PURELOOM 公司建立並歸其所有。',
     stReading:'正在本機讀取與檢查…',
     stDemoLoaded:'範例已載入。它是原創 T-pose 人形，可確認姿勢後直接測試轉換。',
     stAmbiguous:'模型已載入；有多個同名關節，請手動確認未指定的骨架。',
@@ -615,7 +615,7 @@ export const TRANSLATIONS={
     toolsNavHeading:'專用流程頁面：'
   },
   ja:{
-    pageTitle:'Avatar Forge · GLB → VRM 1.0 変換',
+    pageTitle:'PureLoom · GLB → VRM 1.0 変換',
     pageDesc:'無料の Open-Core GLB → VRM 1.0 変換ツール。モデルをアップロードせず、ブラウザ内でボーン確認・階層修正・MToon 適用・VRM 出力を行います。',
     headerPrivacy:'無料ローカル変換 · 送信なし',
     editionLabel:'無料コア 1.0',
@@ -778,7 +778,7 @@ export const TRANSLATIONS={
     navLicenses:'OSS・モデルライセンス',
     navFormatRights:'フォーマット権利確認範囲',
     navProLicense:'Pro・商用ライセンス',
-    footerTag:'本ウェブサイトおよび関連資産は AVATAR FORGE により制作・所有されています。',
+    footerTag:'本ウェブサイトおよび関連資産は PURELOOM により制作・所有されています。',
     stReading:'ローカルで読み込み・検査中…',
     stDemoLoaded:'サンプルを読み込みました。オリジナル T ポーズモデルのため、姿勢確認後に変換テストできます。',
     stAmbiguous:'モデルを読み込みました。同名ボーンが複数あるため、未割当項目を手動でご確認ください。',
@@ -870,7 +870,7 @@ export const TRANSLATIONS={
     toolsNavHeading:'専用ページ：'
   },
   es:{
-    pageTitle:'Avatar Forge · GLB a VRM 1.0',
+    pageTitle:'PureLoom · GLB a VRM 1.0',
     pageDesc:'Conversor gratuito Open-Core de GLB a VRM 1.0 en tu navegador. Revisa huesos, corrige jerarquía, aplica MToon y exporta localmente sin subir modelos.',
     headerPrivacy:'Conversor local gratis · Sin subidas',
     editionLabel:'Core Gratis 1.0',
@@ -1033,7 +1033,7 @@ export const TRANSLATIONS={
     navLicenses:'Licencias OSS y modelos',
     navFormatRights:'Alcance de derechos de formato',
     navProLicense:'Licencia Pro y Comercial',
-    footerTag:'Este sitio web y sus activos de marca han sido creados por y pertenecen a AVATAR FORGE.',
+    footerTag:'Este sitio web y sus activos de marca han sido creados por y pertenecen a PURELOOM.',
     stReading:'Leyendo e inspeccionando localmente…',
     stDemoLoaded:'Ejemplo cargado. Confirma la postura para probar la conversión.',
     stAmbiguous:'Modelo cargado; hay articulaciones con nombres similares, revisa los huesos sin asignar.',
@@ -1125,7 +1125,7 @@ export const TRANSLATIONS={
     toolsNavHeading:'Flujos dedicados:'
   },
   fr:{
-    pageTitle:'Avatar Forge · GLB vers VRM 1.0',
+    pageTitle:'PureLoom · GLB vers VRM 1.0',
     pageDesc:'Convertisseur Open-Core gratuit de GLB vers VRM 1.0 dans votre navigateur. Vérifiez le squelette, corrigez la hiérarchie, appliquez MToon et exportez localement.',
     headerPrivacy:'Convertisseur local gratuit · Sans envoi',
     editionLabel:'Core Gratuit 1.0',
@@ -1288,7 +1288,7 @@ export const TRANSLATIONS={
     navLicenses:'Licences OSS & modèles',
     navFormatRights:'Portée des droits de format',
     navProLicense:'Licence Pro & Commerciale',
-    footerTag:'Ce site web et ses actifs de marque sont créés par et appartiennent à AVATAR FORGE.',
+    footerTag:'Ce site web et ses actifs de marque sont créés par et appartiennent à PURELOOM.',
     stReading:'Lecture et inspection locales…',
     stDemoLoaded:'Exemple chargé. Confirmez la pose pour tester la conversion.',
     stAmbiguous:'Modèle chargé ; plusieurs os portent des noms proches, vérifiez les os non assignés.',

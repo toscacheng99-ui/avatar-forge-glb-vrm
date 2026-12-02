@@ -9,7 +9,7 @@ test('all 5 locale legal pages have consistent versions, navigation and no scrip
   for(const lang of LOCALES){
     const pages=getLegalPages(lang);
     for(const [name,page]of Object.entries(pages)){
-      const html=renderLegalPage(name,page,lang);assert(html.includes(POLICY_VERSION));assert(html.includes('AVATAR FORGE'));assert(!html.includes('noindex,nofollow'));assert(!html.includes('<script'));
+      const html=renderLegalPage(name,page,lang);assert(html.includes(POLICY_VERSION));assert(html.includes('PURELOOM'));assert(!html.includes('noindex,nofollow'));assert(!html.includes('<script'));
       for(const target of Object.keys(pages))assert(html.includes('./'+legalFilenameForLang(target,lang)));
     }
   }
@@ -24,7 +24,7 @@ test('all 5 UI locales provide complete translation keys, bone labels, and expre
 });
 test('rights controls exist once, confirmations are not prechecked, and SEO/localized index renders stay valid',async()=>{
   const html=await readFile(new URL('../src/index.html',import.meta.url),'utf8');
-  assert(html.includes('<html lang="en">'));assert(html.includes('© 2026 AVATAR FORGE'));
+  assert(html.includes('<html lang="en">'));assert(html.includes('© 2026 PURELOOM'));
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
   for(const id of [...Object.keys(CHOICES),...BOOLEAN_RIGHTS,'rightsRole','rightsBasis','rightsAuthority','rightsConfirmed','originalTermsConfirmed','termsAccepted','sourceRights','promoteRootMesh','materialMode','winrarBanner','savePresetButton','clearPresetButton','langSelect','stageThemeButton','unriggedGuide','boneMappingDetails','templatePersonalBtn','templateOpenBtn','sponsorHeaderBadge','copySolanaBtn','solanaAddressText'])assert(ids.includes(id),id);
   assert(!/<input[^>]*\bchecked\b/.test(html));

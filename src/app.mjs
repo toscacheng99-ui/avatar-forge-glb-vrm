@@ -125,7 +125,7 @@ function showRightsRole(){
 function resetRights(demo,json){
   for(const key of [...Object.keys(CHOICES),...BOOLEAN_RIGHTS])$(key).value='';
   for(const id of ['rightsConfirmed','originalTermsConfirmed','termsAccepted'])$(id).checked=false;
-  $('rightsRole').value=demo?'authorized':'';$('rightsBasis').value=demo?'Avatar Forge procedural sample; licensed under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).':'';
+  $('rightsRole').value=demo?'authorized':'';$('rightsBasis').value=demo?'PureLoom procedural sample; licensed under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).':'';
   $('rightsAuthority').value=demo?'Built-in CC0 1.0 original sample permits conversion and VRM term selection.':'';
   $('copyrightInformation').value='';$('licenseUrl').value=demo?'https://creativecommons.org/publicdomain/zero/1.0/':'';
   $('presetStatus').textContent='';
@@ -273,7 +273,7 @@ async function loadBytes(bytes,name,{demo=false,request=beginLoad(name)}={}){
   if(request!==revision)return;
   try{
     const parsed=parseGLB(bytes,currentLang),inspection=inspect(parsed.json,currentLang);current={parsed,name,size:bytes.length};const found=autoMap(parsed.json);map=found.map;expressions=autoExpressions(parsed.json);
-    $('modelName').value=name.replace(/\.glb$/i,'');$('authors').value=demo?'Avatar Forge Demo':'';resetRights(demo,parsed.json);
+    $('modelName').value=name.replace(/\.glb$/i,'');$('authors').value=demo?'PureLoom Demo':'';resetRights(demo,parsed.json);
     if(!demo)applySavedPresetIfPresent();
     $('promoteRootMesh').checked=inspection.nonRootSkinnedMeshCount>0;
     $('statJoints').textContent=inspection.joints.length;$('statMeshes').textContent=inspection.meshCount;$('statMorphs').textContent=morphs(parsed.json).length;$('statSize').textContent=(bytes.length/1024/1024).toFixed(2)+' MB';
