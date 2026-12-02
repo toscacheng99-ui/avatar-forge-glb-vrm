@@ -1,5 +1,5 @@
 export const APP_NAME = 'Avatar Forge';
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.0.1';
 export const EDITION_LABEL = 'Free Core 1.0';
 export const POLICY_VERSION = '2026-12-01-v1.0.0';
 

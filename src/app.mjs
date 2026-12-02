@@ -13,7 +13,7 @@ const $=id=>document.getElementById(id);
 const PRESET_KEY='avatarForgePresetV1';
 const LANG_KEY='avatarForgeLang';
 let currentLang=resolveInitialLang();
-let current=null,map={},expressions={},result=null,revision=0,editVersion=0,busy=false,previewReady=false,activeVRM=null,sceneDimensions=null,isVrmView=false,darkStage=false;
+let current=null,map={},expressions={},result=null,revision=0,editVersion=0,busy=false,busyAction='reading',previewReady=false,activeVRM=null,sceneDimensions=null,isVrmView=false,darkStage=false;
 let lastStatus={key:null,extra:'',error:false};
 let renderer,scene,camera,controls,modelRoot,skeletonHelper,gridHelper,animationTest=false,clock;
 
@@ -29,8 +29,8 @@ function resolveInitialLang(){
   return 'en';
 }
 function tr(key,vars){return t(currentLang,key,vars);}
-function status(message,error=false){lastStatus={key:null,extra:message,error};$('status').textContent=message;$('status').classList.toggle('error',error);}
-function statusKey(key,error=false,extra=''){lastStatus={key,extra,error};$('status').textContent=tr(key)+extra;$('status').classList.toggle('error',error);}
+function status(message,error=false){lastStatus={key:null,extra:message,error};updateControls();}
+function statusKey(key,error=false,extra=''){lastStatus={key,extra,error};updateControls();}
 
 function disposeObject(object){const geometries=new Set(),materials=new Set(),textures=new Set(),skeletons=new Set();object?.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of (Array.isArray(o.material)?o.material:[o.material]).filter(Boolean)){materials.add(m);for(const value of Object.values(m))if(value?.isTexture)textures.add(value);}if(o.skeleton)skeletons.add(o.skeleton);});for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();for(const s of skeletons)s.dispose();}
 function updateStageTheme(){
@@ -86,7 +86,7 @@ async function readScene(bytes,vrm=false){
   const loader=new GLTFLoader(manager);if(vrm)loader.register(parser=>new VRMLoaderPlugin(parser));
   return loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
 }
-function invalidate(){editVersion++;result=null;$('outputControls').hidden=true;if(animationTest&&activeVRM){activeVRM.humanoid.resetNormalizedPose();animationTest=false;$('poseButton').textContent=tr('testArmBtn');}updateControls();}
+function invalidate(){editVersion++;result=null;lastStatus={key:null,extra:'',error:false};if(animationTest&&activeVRM){activeVRM.humanoid.resetNormalizedPose();animationTest=false;$('poseButton').textContent=tr('testArmBtn');}updateControls();}
 function licenseInputs(){
   const meta={name:$('modelName').value,authors:$('authors').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean),copyrightInformation:$('copyrightInformation').value};
   for(const key of Object.keys(CHOICES))meta[key]=$(key).value;
@@ -147,11 +147,26 @@ function updateBoneSummary(){
 }
 function updateControls(){
   updateBoneSummary();
-  const errors=current?[...inspect(current.parsed.json,currentLang).errors,...validateMap(current.parsed.json,map,currentLang)]:['no-model'];
+  const inspection=current?inspect(current.parsed.json,currentLang):null;
+  const mapErrors=current?validateMap(current.parsed.json,map,currentLang):[];
+  const errors=[...(inspection?.errors??[]),...mapErrors];
   const {meta,rights}=licenseInputs(),rightsErrors=validateRights(meta,rights,currentLang);
-  $('convertButton').disabled=busy||!previewReady||errors.length>0||rightsErrors.length>0;
+  const noRig=!!inspection&&inspection.joints.length===0;
+  const failed=lastStatus.error||errors.length>0||rightsErrors.length>0;
+  $('convertButton').disabled=busy||!current||!previewReady||failed;
+  $('convertButton').hidden=!!result&&!busy;
+  $('outputControls').hidden=!result||busy;
+  $('resultTools').hidden=!result||busy;
+  $('regenerateButton').disabled=busy||!current;
   $('autoMapButton').disabled=!current||busy;
-  $('exportHint').textContent=busy?tr('hintBusy'):!current?tr('hintNoModel'):errors.length?tr('hintStructErr',{count:errors.length}):rightsErrors.length?rightsErrors[0]:!previewReady?tr('hintNoPreview'):tr('hintReady');
+  const rawStatus=lastStatus.key?tr(lastStatus.key)+lastStatus.extra:lastStatus.extra;
+  $('status').hidden=busy||!failed;
+  $('status').classList.toggle('error',failed);
+  $('status').textContent=noRig?tr('flowNoRig'):inspection?.errors[0]??(mapErrors.length?tr('flowMappingProblem'):rightsErrors[0]??(lastStatus.error?rawStatus:''));
+  $('exportHint').textContent=busy?tr(busyAction==='converting'?'flowConverting':'flowReading'):result?tr('flowComplete',{size:(result.bytes.length/1024/1024).toFixed(2)}):noRig?tr('flowRigNext'):mapErrors.length?tr('flowMappingNext'):failed?tr('flowTryAgain'):!current?tr('hintNoModel'):!previewReady?tr('hintNoPreview'):tr('flowReady');
+  $('showIssueDetails').hidden=busy||!failed||!current;
+  $('showIssueDetails').textContent=tr(noRig?'flowRigHelp':mapErrors.length?'flowMappingHelp':'flowDetails');
+  document.querySelector('.quick-bar').dataset.state=busy?'loading':result?'complete':failed?'error':current?'ready':'empty';
 }
 function renderReport(extra=[]){
   const target=$('report');target.replaceChildren();
@@ -234,14 +249,21 @@ function applyLanguage(lang,{persist=true,userTriggered=false}={}){
   updateControls();
 }
 
-async function loadBytes(bytes,name,{demo=false}={}){
-  const request=++revision;busy=true;previewReady=false;current=null;map={};expressions={};sceneDimensions=null;isVrmView=false;invalidate();$('fileBadge').textContent=name;statusKey('stReading');$('poseConfirmed').checked=false;
+function beginLoad(name){
+  const request=++revision;busy=true;busyAction='reading';previewReady=false;current=null;map={};expressions={};sceneDimensions=null;isVrmView=false;invalidate();$('fileBadge').textContent=name;$('poseConfirmed').checked=false;
+  $('viewMode').textContent=tr('viewModeGLB');$('step2').classList.remove('active');$('step3').classList.remove('active');
+  $('resultTools').open=false;$('diagnosticDetails').open=false;
   resetRights(false,{});$('unriggedGuide').hidden=true;
   if(modelRoot){scene.remove(modelRoot);disposeObject(modelRoot);modelRoot=null;}
   if(skeletonHelper){scene.remove(skeletonHelper);skeletonHelper.geometry.dispose();skeletonHelper.material.dispose();skeletonHelper=null;}
   activeVRM=null;animationTest=false;$('emptyState').hidden=false;$('viewerHint').hidden=true;$('skeletonButton').disabled=true;$('frameButton').disabled=true;
   $('boneFields').replaceChildren();$('optionalFields').replaceChildren();$('expressionFields').replaceChildren();$('report').replaceChildren();
   for(const id of ['statJoints','statMeshes','statMorphs','statSize'])$(id).textContent='—';
+  statusKey('stReading');
+  return request;
+}
+async function loadBytes(bytes,name,{demo=false,request=beginLoad(name)}={}){
+  if(request!==revision)return;
   try{
     const parsed=parseGLB(bytes,currentLang),inspection=inspect(parsed.json,currentLang);current={parsed,name,size:bytes.length};const found=autoMap(parsed.json);map=found.map;expressions=autoExpressions(parsed.json);
     $('modelName').value=name.replace(/\.glb$/i,'');$('authors').value=demo?'Avatar Forge Demo':'';resetRights(demo,parsed.json);
@@ -259,9 +281,29 @@ async function loadBytes(bytes,name,{demo=false}={}){
     statusKey(demo?'stDemoLoaded':found.ambiguous.length?'stAmbiguous':'stLoaded');
   }catch(e){if(request===revision)status(e.message??String(e),true);}finally{if(request===revision){busy=false;updateControls();}}
 }
-async function loadFile(file){if(!file)return;try{if(!/\.glb$/i.test(file.name))throw new Error(tr('stOnlyGlb'));if(file.size>100*1024*1024)throw new Error(tr('stOverLimit'));await loadBytes(new Uint8Array(await file.arrayBuffer()),file.name);}catch(e){status(e.message,true);}}
+async function loadFile(file){
+  if(!file)return;
+  const request=beginLoad(file.name);
+  try{
+    if(!/\.glb$/i.test(file.name))throw new Error(tr('stOnlyGlb'));
+    if(file.size>100*1024*1024)throw new Error(tr('stOverLimit'));
+    const bytes=new Uint8Array(await file.arrayBuffer());
+    if(request!==revision)return;
+    await loadBytes(bytes,file.name,{request});
+  }catch(e){if(request===revision){busy=false;status(e.message??String(e),true);}}
+}
 $('fileInput').addEventListener('change',()=>{loadFile($('fileInput').files[0]);$('fileInput').value='';});
-$('replaceButton').addEventListener('click',()=>$('fileInput').click());
+for(const id of ['replaceButton','chooseFileButton','emptyChooseButton','chooseAnotherButton'])$(id).addEventListener('click',()=>$('fileInput').click());
+$('showIssueDetails').addEventListener('click',()=>{
+  const inspection=current?inspect(current.parsed.json,currentLang):null;
+  if(inspection?.joints.length&&validateMap(current.parsed.json,map,currentLang).length){
+    $('advancedSettings').open=true;$('boneMappingDetails').open=true;
+    $('boneMappingDetails').scrollIntoView({behavior:'smooth',block:'center'});
+  }else{
+    $('diagnosticDetails').open=true;
+    (inspection?.joints.length===0?$('unriggedGuide'):$('diagnosticDetails')).scrollIntoView({behavior:'smooth',block:'center'});
+  }
+});
 $('demoButton').addEventListener('click',()=>loadBytes(createDemo(),'Forge-Robot.glb',{demo:true}));
 const drop=$('viewer');drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('dragging');});drop.addEventListener('dragleave',()=>drop.classList.remove('dragging'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('dragging');loadFile(e.dataTransfer.files[0]);});
 $('skeletonButton').addEventListener('click',()=>{if(skeletonHelper){skeletonHelper.visible=!skeletonHelper.visible;$('skeletonButton').textContent=tr(skeletonHelper.visible?'hideSkeleton':'showSkeleton');}});
@@ -285,8 +327,9 @@ $('clearPresetButton').addEventListener('click',()=>{
 $('dismissBannerButton').addEventListener('click',()=>{$('winrarBanner').hidden=true;});
 $('langSelect').addEventListener('change',()=>applyLanguage($('langSelect').value,{persist:true,userTriggered:true}));
 
+$('regenerateButton').addEventListener('click',()=>$('convertButton').click());
 $('convertButton').addEventListener('click',async()=>{
-  if(!current||busy)return;busy=true;invalidate();statusKey('stConverting');const request=revision,version=editVersion;
+  if(!current||busy)return;busy=true;busyAction='converting';invalidate();statusKey('stConverting');const request=revision,version=editVersion;
   try{
     const {meta,rights}=licenseInputs();
     const promoteSkinnedMeshToRoot=$('promoteRootMesh').checked;

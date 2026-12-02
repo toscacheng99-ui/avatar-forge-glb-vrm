@@ -1,3 +1,4 @@
+import {FLOW_COPY} from './flow-copy.mjs';
 export const LOCALES=['en','zh-Hant','ja','es','fr'];
 export const LOCALE_NAMES={
   en:'English',
@@ -1379,6 +1380,8 @@ export const TRANSLATIONS={
     toolsNavHeading:'Pages dédiées :'
   }
 };
+
+for(const lang of LOCALES)Object.assign(TRANSLATIONS[lang],FLOW_COPY[lang]);
 
 export function t(lang,key,vars={}){
   const code=LOCALES.includes(lang)?lang:'en';
