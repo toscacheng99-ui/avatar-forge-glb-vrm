@@ -21,9 +21,9 @@ A 100% client-side, privacy-first **GLB to VRM 1.0** converter built with `three
 - **Free Web Core Edition (This Repo)**: Unlimited single-file conversions forever free, MIT-licensed core code, zero login required, ready for GitHub Pages.
 - **Pro & Commercial Edition**: See [PRO_LICENSE.md](./PRO_LICENSE.md) for studio/commercial team licenses, notice-free builds, batch CLI tools, and upcoming SpringBone/VRMA add-ons.
 
-## ♥ Free to Use — Support / Donate
+## ♥ Support Ad-Free Operations ($0.99 / Conversion)
 
-If this free tool saved you time, please consider sponsoring **AVATAR FORGE**:
+**AVATAR FORGE** runs ad-free without locking your workflow. If you find this tool helpful, please consider supporting **$0.99 USD per conversion** to help keep the website running smoothly without ads:
 - **GitHub Sponsors**: https://github.com/sponsors/toscacheng99-ui
 - **Solana (SOL / USDC — Solana network ONLY)**: `2mUuDFyFwNi25Qv3JpM8d29FkHMQGreqvR4MvHqQMmkb` ([Verify on Solscan](https://solscan.io/account/2mUuDFyFwNi25Qv3JpM8d29FkHMQGreqvR4MvHqQMmkb))
   - ⚠️ Please send **ONLY on the Solana network** (do not use ERC-20 or BEP-20).

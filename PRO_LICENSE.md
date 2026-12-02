@@ -18,8 +18,8 @@ Intended for studios, VTuber agencies, game teams, and power users who want:
 
 All Pro editions, commercial licenses, and AVATAR FORGE brand/website assets belong exclusively to **AVATAR FORGE**.
 
-## 3. Sponsorship, Donations & Inquiries
-Although the core web converter is **100% free**, if you find it useful, please consider sponsoring **AVATAR FORGE**:
+## 3. Sponsorship ($0.99 / Conversion) & Inquiries
+**AVATAR FORGE** operates completely ad-free without blocking conversions. If you find this tool helpful, please consider paying **$0.99 USD per model conversion** to help keep this website running ad-free:
 - **GitHub Sponsors**: https://github.com/sponsors/toscacheng99-ui
 - **Solana (SOL / USDC — Solana Network ONLY)**: `2mUuDFyFwNi25Qv3JpM8d29FkHMQGreqvR4MvHqQMmkb` ([View on Solscan](https://solscan.io/account/2mUuDFyFwNi25Qv3JpM8d29FkHMQGreqvR4MvHqQMmkb))
   - ⚠️ **Network Notice**: Only send SOL or Solana-chain USDC on the **Solana** network.
