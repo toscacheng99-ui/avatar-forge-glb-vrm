@@ -1,4 +1,5 @@
-import {APP_NAME,COMPANY_NAME,COPYRIGHT_NOTICE,APP_VERSION,EDITION_LABEL,POLICY_VERSION,LINKS,DONATE} from './config.mjs';
+import {companyPages,renderCompanyPage} from './company-info.mjs';
+import {APP_NAME,COMPANY_NAME,COMPANY_ZH,COMPANY_FULL,COPYRIGHT_NOTICE,APP_VERSION,EDITION_LABEL,POLICY_VERSION,LINKS,DONATE} from './config.mjs';
 import {LOCALES,LOCALE_NAMES} from './i18n.mjs';
 
 export function legalFilenameForLang(baseFile,lang='en'){
@@ -7,19 +8,19 @@ export function legalFilenameForLang(baseFile,lang='en'){
 }
 
 const LEGAL_UI={
-  en:{back:'Back to Converter',ver:`Version ${APP_VERSION} · Policy ${POLICY_VERSION}`,navLabel:'Legal and licensing documents',footer:`${COPYRIGHT_NOTICE} · Website & brand assets created by and owned by ${COMPANY_NAME}`,htmlLang:'en'},
-  'zh-Hant':{back:'返回轉換工具',ver:`版本 ${APP_VERSION} · 文件版本 ${POLICY_VERSION}`,navLabel:'法律與授權文件',footer:`${COPYRIGHT_NOTICE} · 本網站與品牌資產由 ${COMPANY_NAME} 公司建立並歸其所有`,htmlLang:'zh-Hant'},
-  ja:{back:'変換ツールに戻る',ver:`バージョン ${APP_VERSION} · ポリシー ${POLICY_VERSION}`,navLabel:'規約とライセンス文書',footer:`${COPYRIGHT_NOTICE} · 本サイトおよびブランド資産は ${COMPANY_NAME} により制作・所有されています`,htmlLang:'ja'},
-  es:{back:'Volver al conversor',ver:`Versión ${APP_VERSION} · Política ${POLICY_VERSION}`,navLabel:'Documentos legales y de licencia',footer:`${COPYRIGHT_NOTICE} · Sitio web y activos creados por y propiedad de ${COMPANY_NAME}`,htmlLang:'es'},
-  fr:{back:'Retour au convertisseur',ver:`Version ${APP_VERSION} · Politique ${POLICY_VERSION}`,navLabel:'Documents juridiques et licences',footer:`${COPYRIGHT_NOTICE} · Site et actifs créés par et propriété de ${COMPANY_NAME}`,htmlLang:'fr'}
+  en:{back:'Back to Converter',ver:`Version ${APP_VERSION} · Policy ${POLICY_VERSION}`,navLabel:'Legal and licensing documents',footer:`Website & brand assets are created by and belong to ${COMPANY_NAME} (${COMPANY_ZH}).`,htmlLang:'en'},
+  'zh-Hant':{back:'返回轉換工具',ver:`版本 ${APP_VERSION} · 文件版本 ${POLICY_VERSION}`,navLabel:'法律與授權文件',footer:`本網站及相關品牌與產品資產由${COMPANY_ZH}（${COMPANY_NAME}）建立並歸其所有。`,htmlLang:'zh-Hant'},
+  ja:{back:'変換ツールに戻る',ver:`バージョン ${APP_VERSION} · ポリシー ${POLICY_VERSION}`,navLabel:'規約とライセンス文書',footer:`本サイトおよびブランド資産は ${COMPANY_NAME}（${COMPANY_ZH}）により制作・所有されています。`,htmlLang:'ja'},
+  es:{back:'Volver al conversor',ver:`Versión ${APP_VERSION} · Política ${POLICY_VERSION}`,navLabel:'Documentos legales y de licencia',footer:`Sitio web y activos creados por y propiedad de ${COMPANY_NAME} (${COMPANY_ZH}).`,htmlLang:'es'},
+  fr:{back:'Retour au convertisseur',ver:`Version ${APP_VERSION} · Politique ${POLICY_VERSION}`,navLabel:'Documents juridiques et licences',footer:`Site web et actifs créés par et propriété de ${COMPANY_NAME} (${COMPANY_ZH}).`,htmlLang:'fr'}
 };
 
 const PAGES_BY_LANG={
   en:{
     'terms.html':{title:'Terms of Use',body:`
-<p class="legal-notice">This website is created by, operated by, and an asset of <strong>${COMPANY_NAME}</strong> (${COPYRIGHT_NOTICE}, v${APP_VERSION}, policy ${POLICY_VERSION}). Single-model browser conversion is free with unlimited runs. See <a href="./pro-license.html">Pro &amp; Commercial License</a> for studio/CLI options.</p>
-<h2>Ownership &amp; Service</h2><p>The ${COMPANY_NAME} website, interface design, brand name, and Pro commercial modules are created by and remain the property of ${COMPANY_NAME}. Open-source web core components are licensed under the repository MIT license, and ${COMPANY_NAME} is not an official product of Khronos, VRM Consortium, or pixiv. For support or inquiries, contact ${COMPANY_NAME} via <a href="${LINKS.issues}" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</p>
-<h2>Scope &amp; Open-Core Model</h2><p>This free web core provides local inspection, bone/expression mapping, safe root-mesh promotion, optional MToon 1.0 shading, and VRM 1.0 export. Personal conversions are free forever without limits; commercial pipelines, team seats, or batch CLI tools belong to ${COMPANY_NAME} under <a href="./pro-license.html">Pro &amp; Commercial License</a>.</p>
+<p class="legal-notice">This website is created by, operated by, and an asset of <strong>${COMPANY_NAME}</strong> (${COPYRIGHT_NOTICE}, v${APP_VERSION}, policy ${POLICY_VERSION}). Single-model browser conversion is free with unlimited runs. See <a href="./pro-license.html">optional support and future tools</a>.</p>
+<h2>Ownership &amp; Service</h2><p>The PureLoom website, original interface design and brand assets are created by and remain the property of ${COMPANY_NAME}. Open-source web core components are licensed under the repository MIT license, and PureLoom is not an official product of Khronos, VRM Consortium, or pixiv. For support or inquiries, contact ${COMPANY_NAME} via <a href="${LINKS.issues}" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</p>
+<h2>Scope &amp; Open-Core Model</h2><p>This free web core provides local inspection, bone/expression mapping, safe root-mesh promotion, optional MToon 1.0 shading, and VRM 1.0 export. Single-model conversions are free and unlimited, including use of the MIT core under its license. Optional support and possible future tools are described separately.</p>
 <h2>Your Model Rights</h2><p>Loading a file never transfers ownership of your 3D model to ${COMPANY_NAME}. You retain ownership of your models and must hold valid rights before exporting or redistributing VRM files.</p>`},
     'privacy.html':{title:'Privacy Policy',body:`
 <p class="legal-notice">Policy ${POLICY_VERSION} · ${COMPANY_NAME}. All 3D parsing, inspection, preview, and VRM 1.0 export happen locally inside your browser memory without uploading models.</p>
@@ -28,9 +29,9 @@ const PAGES_BY_LANG={
 <h2>Static Hosting Logs</h2><p>When accessed via GitHub Pages or another static host, the hosting provider may log standard HTTP requests (IP, timestamp, asset paths) to serve HTML/JS files.</p>`},
     'licenses.html':{title:'Open-Source & Model Licenses',body:`
 <p class="legal-notice">Policy ${POLICY_VERSION} · ${COMPANY_NAME}. Software licenses, ${COMPANY_NAME} brand assets, file format specs, and user models are legally distinct.</p>
-<h2>Company &amp; Open-Core Attribution</h2><p>This website, UI, and Pro commercial assets are created by and belong to ${COMPANY_NAME} (${COPYRIGHT_NOTICE}). Open-core browser runtime packages (Three.js and @pixiv/three-vrm) are MIT-licensed: <a href="./THIRD-PARTY-LICENSES.txt">THIRD-PARTY-LICENSES.txt</a> · <a href="./runtime-components.json">runtime-components.json</a>.</p>
+<h2>Company &amp; Open-Core Attribution</h2><p>This website and its original UI and brand assets are created by and belong to ${COMPANY_NAME} (${COPYRIGHT_NOTICE}). Open-core browser runtime packages (Three.js and @pixiv/three-vrm) are MIT-licensed: <a href="./THIRD-PARTY-LICENSES.txt">THIRD-PARTY-LICENSES.txt</a> · <a href="./runtime-components.json">runtime-components.json</a>.</p>
 <h2>Build &amp; Validation Tools</h2><p>esbuild (MIT) and Khronos glTF-Validator (Apache 2.0) are used only during development/testing: <a href="./DEVELOPMENT-LICENSES.txt">DEVELOPMENT-LICENSES.txt</a>.</p>
-<h2>Built-in Sample &amp; User Models</h2><p>The procedural Forge Robot sample is provided under CC0 1.0. User models retain their original <code>asset.copyright</code>, extras, and user-supplied rights records.</p>`},
+<h2>Built-in Sample &amp; User Models</h2><p>The procedural PureLoom Robot sample is provided under CC0 1.0. User models retain their original <code>asset.copyright</code>, extras, and user-supplied rights records.</p>`},
     'format-rights.html':{title:'Format Rights & Royalty Scope',body:`
 <p class="legal-notice">Checked 2026-11-30 by ${COMPANY_NAME} against public documentation. Not a global patent Freedom-to-Operate (FTO) opinion.</p>
 <h2>GLB Input / VRM Output Royalties</h2><p>No per-file or per-conversion format royalty requirement was found in reviewed public Khronos or VRM documentation. ${COMPANY_NAME} charges no format fee.</p>
@@ -43,27 +44,27 @@ const PAGES_BY_LANG={
   },
   'zh-Hant':{
     'terms.html':{title:'使用條款',body:`
-<p class="legal-notice">本網站由 <strong>${COMPANY_NAME}</strong> 公司建立、營運並歸其所有（${COPYRIGHT_NOTICE}，版本 ${APP_VERSION}，文件版本 ${POLICY_VERSION}）。單檔轉換核心免費且不限次數；進階工具與商業授權見 <a href="./pro-license.zh-Hant.html">Pro 與商業授權</a>。</p>
-<h2>公司歸屬與服務範圍</h2><p>${COMPANY_NAME} 網站、品牌名稱、介面設計與 Pro 商業版均由 ${COMPANY_NAME} 建立並屬於其公司資產；網頁核心程式碼依 MIT 授權公開。本網站並非 Khronos、VRM Consortium 或 pixiv 官方產品。聯絡 ${COMPANY_NAME} 請透過 <a href="${LINKS.issues}" target="_blank" rel="noopener noreferrer">GitHub Issues</a>。</p>
-<h2>模型所有權與權利確認</h2><p>載入檔案不會將你的 3D 模型所有權移轉給 ${COMPANY_NAME}。你仍保有原模型權利，並須確保具備合法轉換與使用條件之權限。</p>`},
+<p class="legal-notice">本網站由 <strong>${COMPANY_ZH}</strong>開發與維護、營運並歸其所有（${COPYRIGHT_NOTICE}，版本 ${APP_VERSION}，文件版本 ${POLICY_VERSION}）。單檔轉換核心免費且不限次數；自願支持與未來工具規劃見 <a href="./pro-license.zh-Hant.html">支持方式說明</a>。</p>
+<h2>公司歸屬與服務範圍</h2><p>PureLoom 網站、品牌名稱與原創介面設計均由 ${COMPANY_ZH} 建立並屬於其公司資產；網頁核心程式碼依 MIT 授權公開。本網站並非 Khronos、VRM Consortium 或 pixiv 官方產品。聯絡 ${COMPANY_ZH} 請透過 <a href="${LINKS.issues}" target="_blank" rel="noopener noreferrer">GitHub Issues</a>。</p>
+<h2>模型所有權與權利確認</h2><p>載入檔案不會將你的 3D 模型所有權移轉給 ${COMPANY_ZH}。你仍保有原模型權利，並須確保具備合法轉換與使用條件之權限。</p>`},
     'privacy.html':{title:'隱私說明',body:`
-<p class="legal-notice">版本 ${POLICY_VERSION} · ${COMPANY_NAME}。所有 3D 解析與 VRM 1.0 轉換皆在使用者瀏覽器記憶體內完成，不上傳模型。</p>
-<h2>營運與資料流</h2><p>本網站由 ${COMPANY_NAME} 建立與維護。GLB 模型、來源文字與權利勾選均不傳送到 ${COMPANY_NAME} 伺服器，亦不含追蹤分析或廣告 SDK；僅在你主動選擇記住作者預設或語系時存於瀏覽器 <code>localStorage</code>。靜態託管平台（如 GitHub Pages）仍會依其政策處理標準 HTTP 連線紀錄。</p>`},
+<p class="legal-notice">版本 ${POLICY_VERSION} · ${COMPANY_ZH}。所有 3D 解析與 VRM 1.0 轉換皆在使用者瀏覽器記憶體內完成，不上傳模型。</p>
+<h2>營運與資料流</h2><p>本網站由 ${COMPANY_ZH} 建立與維護。GLB 模型、來源文字與權利勾選均不傳送到 ${COMPANY_ZH} 伺服器，亦不含追蹤分析或廣告 SDK；僅在你主動選擇記住作者預設或語系時存於瀏覽器 <code>localStorage</code>。靜態託管平台（如 GitHub Pages）仍會依其政策處理標準 HTTP 連線紀錄。</p>`},
     'licenses.html':{title:'開源元件與模型授權聲明',body:`
-<p class="legal-notice">版本 ${POLICY_VERSION} · ${COMPANY_NAME}。網站品牌與資產歸屬、開源軟體授權與使用者模型權利彼此獨立。</p>
-<h2>公司資產與開源套件</h2><p>本網站、品牌識別與 Pro 商業工具由 ${COMPANY_NAME} 建立並歸其所有（${COPYRIGHT_NOTICE}）。瀏覽器打包之 Three.js 與 @pixiv/three-vrm 採 MIT 授權：<a href="./THIRD-PARTY-LICENSES.txt">THIRD-PARTY-LICENSES.txt</a> · <a href="./runtime-components.json">runtime-components.json</a>。開發期工具見 <a href="./DEVELOPMENT-LICENSES.txt">DEVELOPMENT-LICENSES.txt</a>。</p>`},
+<p class="legal-notice">版本 ${POLICY_VERSION} · ${COMPANY_ZH}。網站品牌與資產歸屬、開源軟體授權與使用者模型權利彼此獨立。</p>
+<h2>公司資產與開源套件</h2><p>本網站、品牌識別與原創介面素材由 ${COMPANY_ZH} 建立並歸其所有（${COPYRIGHT_NOTICE}）。瀏覽器打包之 Three.js 與 @pixiv/three-vrm 採 MIT 授權：<a href="./THIRD-PARTY-LICENSES.txt">THIRD-PARTY-LICENSES.txt</a> · <a href="./runtime-components.json">runtime-components.json</a>。開發期工具見 <a href="./DEVELOPMENT-LICENSES.txt">DEVELOPMENT-LICENSES.txt</a>。</p>`},
     'format-rights.html':{title:'格式權利與費用查核範圍',body:`
-<p class="legal-notice">查核日期：2026-11-30（${COMPANY_NAME} 整理）。為公開官方文件有限查核，非全球專利 FTO 法律意見。</p>
-<h2>格式權利金查核摘要</h2><p>依 Khronos Adopter 公開條款、glTF 規格著作權與 VRM Public License 1.0，未見僅因讀取 GLB／輸出 VRM 而須按次繳納格式權利金之條款，${COMPANY_NAME} 亦不收格式費。</p>`},
+<p class="legal-notice">查核日期：2026-11-30（${COMPANY_ZH} 整理）。為公開官方文件有限查核，非全球專利 FTO 法律意見。</p>
+<h2>格式權利金查核摘要</h2><p>依 Khronos Adopter 公開條款、glTF 規格著作權與 VRM Public License 1.0，未見僅因讀取 GLB／輸出 VRM 而須按次繳納格式權利金之條款，${COMPANY_ZH} 亦不收格式費。</p>`},
     'pro-license.html':{title:'Pro 與商業授權',body:`
-<p class="legal-notice">本網站及 Pro 商業授權版本由 <strong>${COMPANY_NAME}</strong> 公司建立並擁有完整資產權利（${COPYRIGHT_NOTICE}）。</p>
-<h2>免費核心版與 Pro 規劃</h2><ul><li><strong>免費網頁核心版</strong>：由 ${COMPANY_NAME} 開發，100% 瀏覽器離線轉換、不限次數、非根節點蒙皮修復、MToon 1.0 選項。</li><li><strong>Pro / 商業授權（${COMPANY_NAME} 商業產品）</strong>：工作室去提醒客製版、批次 CLI 工具、自動綁骨橋接、SpringBone 物理編輯與 VRMA 匯出。</li></ul>
-<p>如果好用，希望每個轉換方案能支持 <strong>$0.99 美元</strong>，以維持 ${COMPANY_NAME} 基本運作且全程無廣告：</p><ul><li><strong>GitHub Sponsors</strong>：<a href="${LINKS.sponsor}" target="_blank" rel="noopener noreferrer">${LINKS.sponsor}</a></li><li><strong>Solana 網路打賞（僅限 Solana 鏈 SOL / USDC）</strong>：<code>${DONATE.solanaAddress}</code>（<a href="${DONATE.solscanUrl}" target="_blank" rel="noopener noreferrer">Solscan 查帳</a>）</li><li><strong>商業授權說明</strong>：<a href="${LINKS.proLicense}" target="_blank" rel="noopener noreferrer">Pro 授權詳情</a></li></ul>`},
+<p class="legal-notice">本網站及 Pro 商業授權版本由 <strong>${COMPANY_ZH}</strong>開發與維護並擁有專案品牌與自有素材權利（${COPYRIGHT_NOTICE}）。</p>
+<h2>免費核心版與 Pro 規劃</h2><ul><li><strong>免費網頁核心版</strong>：由 ${COMPANY_ZH} 開發，100% 瀏覽器離線轉換、不限次數、非根節點蒙皮修復、MToon 1.0 選項。</li><li><strong>Pro / 商業授權（${COMPANY_ZH} 商業產品）</strong>：工作室去提醒客製版、批次 CLI 工具、自動綁骨橋接、SpringBone 物理編輯與 VRMA 匯出。</li></ul>
+<p>如果好用，希望每個轉換方案能支持 <strong>$0.99 美元</strong>，以維持 ${COMPANY_ZH} 基本運作且全程無廣告：</p><ul><li><strong>GitHub Sponsors</strong>：<a href="${LINKS.sponsor}" target="_blank" rel="noopener noreferrer">${LINKS.sponsor}</a></li><li><strong>Solana 網路打賞（僅限 Solana 鏈 SOL / USDC）</strong>：<code>${DONATE.solanaAddress}</code>（<a href="${DONATE.solscanUrl}" target="_blank" rel="noopener noreferrer">Solscan 查帳</a>）</li><li><strong>商業授權說明</strong>：<a href="${LINKS.proLicense}" target="_blank" rel="noopener noreferrer">Pro 授權詳情</a></li></ul>`},
   },
   ja:{
     'terms.html':{title:'利用規約',body:`
 <p class="legal-notice">本ウェブサイトは <strong>${COMPANY_NAME}</strong> により制作・運営され、同社の資産に属します（${COPYRIGHT_NOTICE}、v${APP_VERSION}、ポリシー ${POLICY_VERSION}）。</p>
-<h2>所有権・連絡先・権利</h2><p>本サイト・ブランド・Pro 商用製品に関する権利は ${COMPANY_NAME} に帰属します（コア Web コードは MIT）。モデル自体の所有権は常にユーザーに帰属し、${COMPANY_NAME} に移転することはありません。お問い合わせは <a href="${LINKS.issues}" target="_blank" rel="noopener noreferrer">GitHub Issues</a> までお願いします。</p>`},
+<h2>所有権・連絡先・権利</h2><p>本サイト・ブランド・オリジナル素材に関する権利は ${COMPANY_NAME} に帰属します（コア Web コードは MIT）。モデル自体の所有権は常にユーザーに帰属し、${COMPANY_NAME} に移転することはありません。お問い合わせは <a href="${LINKS.issues}" target="_blank" rel="noopener noreferrer">GitHub Issues</a> までお願いします。</p>`},
     'privacy.html':{title:'プライバシーポリシー',body:`
 <p class="legal-notice">ポリシー ${POLICY_VERSION} · ${COMPANY_NAME}。すべての解析と VRM 1.0 変換はブラウザメモリ内で完結し、モデルは送信されません。</p>
 <p>広告・アクセス解析は含まれません。設定保存または言語切替時のみブラウザの <code>localStorage</code> を使用します。静的ホスティング側の通信ログにはホスティング元の規約が適用されます。</p>`},
@@ -114,16 +115,13 @@ const PAGES_BY_LANG={
 };
 
 export function getLegalPages(lang='en'){
-  return PAGES_BY_LANG[LOCALES.includes(lang)?lang:'en'];
+  const code=LOCALES.includes(lang)?lang:'en';
+  return companyPages(code,PAGES_BY_LANG[code]);
 }
 
-export const legalPages=PAGES_BY_LANG.en;
+export const legalPages=getLegalPages('en');
 
 export function renderLegalPage(filename,page,lang='en'){
   const code=LOCALES.includes(lang)?lang:'en';
-  const ui=LEGAL_UI[code];
-  const pages=getLegalPages(code);
-  const backHref=code==='en'?'./':`./index.${code}.html`;
-  const langSwitcher=LOCALES.map(l=>`<a href="./${legalFilenameForLang(filename,l)}"${l===code?' aria-current="page"':''}>${LOCALE_NAMES[l]}</a>`).join('');
-  return `<!doctype html><html lang="${ui.htmlLang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="${COMPANY_NAME}"><title>${page.title} · ${COMPANY_NAME}</title><link rel="stylesheet" href="./style.css"></head><body><header><a class="brand" href="${backHref}">◇ PURE<strong>LOOM</strong></a><span class="version">${EDITION_LABEL}</span></header><main class="legal-page"><div class="legal-lang-bar" aria-label="Language">${langSwitcher}</div><a href="${backHref}">${ui.back}</a><h1>${page.title}</h1><p class="muted">${ui.ver}</p><article>${page.body}</article><nav class="legal-links" aria-label="${ui.navLabel}">${Object.entries(pages).map(([file,p])=>`<a href="./${legalFilenameForLang(file,code)}"${file===filename?' aria-current="page"':''}>${p.title}</a>`).join('')}</nav></main><footer><strong>${COMPANY_NAME}</strong> <span>${ui.footer}</span></footer></body></html>`;
+  return renderCompanyPage(filename,page,code,getLegalPages(code));
 }

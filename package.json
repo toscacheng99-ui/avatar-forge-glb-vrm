@@ -1,6 +1,6 @@
 {
-  "name": "avatar-forge-glb-vrm",
-  "version": "1.0.1",
+  "name": "pureloom-glb-vrm",
+  "version": "1.0.4",
   "private": false,
   "license": "MIT",
   "type": "module",
@@ -13,5 +13,8 @@
     "three": "0.187.0",
     "@pixiv/three-vrm": "3.6.0"
   },
-  "devDependencies": { "esbuild": "0.28.2", "gltf-validator": "2.0.0-dev.3.10" }
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
 }

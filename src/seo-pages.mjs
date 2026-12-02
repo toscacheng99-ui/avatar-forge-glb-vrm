@@ -106,6 +106,7 @@ export function buildSitemapXml(){
   const urls=[
     ...LOCALES.map(l=>`${base}/${indexFilenameForLang(l)}`),
     ...SEO_PAGES.map(p=>`${base}/${p.file}`),
+    ...LOCALES.map(l=>`${base}/about${l==='en'?'':'.'+l}.html`),
     `${base}/terms.html`,
     `${base}/privacy.html`,
     `${base}/licenses.html`,

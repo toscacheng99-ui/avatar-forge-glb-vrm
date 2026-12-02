@@ -1,6 +1,6 @@
 MIT License (Open-Core Web Edition)
 
-Copyright (c) 2026 PURELOOM
+Copyright (c) 2026 MarisVireo (海雲森科技股份有限公司) and PureLoom contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -21,10 +21,4 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---
-Company & Asset Ownership Notice:
-This website, the PURELOOM brand, design assets, documentation, and
-commercial Pro modules are created by and remain the property of PURELOOM.
-The MIT license above grants rights strictly to the open-core web software
-source code in this repository, and does not grant trademark rights to the
-PURELOOM name or ownership of commercial Pro distributions described in
-PRO_LICENSE.md.
+PureLoom is a MarisVireo product. The MIT grant above remains applicable to the software in this repository; this attribution does not transfer user-model or third-party rights.

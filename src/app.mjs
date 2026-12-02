@@ -225,8 +225,8 @@ function applyLanguage(lang,{persist=true,userTriggered=false}={}){
   for(const a of document.querySelectorAll('a.legal-link[data-base]')){
     a.setAttribute('href','./'+legalFilenameForLang(a.dataset.base,currentLang));
   }
-  const proUrl=LINKS.proLicense.includes('YOUR_GITHUB_USERNAME')?'./'+legalFilenameForLang('pro-license.html',currentLang):LINKS.proLicense;
-  const sponsorUrl=LINKS.sponsor.includes('YOUR_GITHUB_USERNAME')?'./'+legalFilenameForLang('pro-license.html',currentLang):LINKS.sponsor;
+  const proUrl='./'+legalFilenameForLang('pro-license.html',currentLang);
+  const sponsorUrl=(!LINKS.sponsor||LINKS.sponsor.includes('YOUR_GITHUB_USERNAME'))?'./'+legalFilenameForLang('pro-license.html',currentLang):LINKS.sponsor;
   $('proLicenseLink').setAttribute('href',proUrl);
   $('sponsorLink').setAttribute('href',sponsorUrl);
   $('solanaAddressText').textContent=DONATE.solanaAddress;
@@ -311,7 +311,7 @@ $('showIssueDetails').addEventListener('click',()=>{
     (inspection?.joints.length===0?$('unriggedGuide'):$('diagnosticDetails')).scrollIntoView({behavior:'smooth',block:'center'});
   }
 });
-$('demoButton').addEventListener('click',()=>loadBytes(createDemo(),'Forge-Robot.glb',{demo:true}));
+$('demoButton').addEventListener('click',()=>loadBytes(createDemo(),'PureLoom-Robot.glb',{demo:true}));
 const drop=$('viewer');drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('dragging');});drop.addEventListener('dragleave',()=>drop.classList.remove('dragging'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('dragging');loadFile(e.dataTransfer.files[0]);});
 $('skeletonButton').addEventListener('click',()=>{if(skeletonHelper){skeletonHelper.visible=!skeletonHelper.visible;$('skeletonButton').textContent=tr(skeletonHelper.visible?'hideSkeleton':'showSkeleton');}});
 $('frameButton').addEventListener('click',frameModel);

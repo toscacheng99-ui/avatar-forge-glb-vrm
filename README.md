@@ -1,7 +1,13 @@
 # PureLoom · GLB → VRM 1.0 Converter
 
-Created and owned by **PURELOOM** (`© 2026 PURELOOM`).  
-A 100% client-side, privacy-first **GLB to VRM 1.0** converter built with `three` and `@pixiv/three-vrm`, distributed under an **Open-Core + WinRAR-style** model.
+> Give your avatar new possibilities. ／ 讓你的化身，開啟更多可能。
+
+Created and owned by **MarisVireo（海雲森科技股份有限公司）** (`© 2026 MarisVireo｜海雲森科技股份有限公司`).
+A 100% client-side, privacy-first **GLB to VRM 1.0** converter built with `three` and `@pixiv/three-vrm`, with an MIT-licensed web core and optional support for ad-free operation.
+
+**Product**: PureLoom · **Company**: MarisVireo · **中文公司名稱**：海雲森科技股份有限公司
+
+Give your avatar new possibilities. 讓你的化身，開啟更多可能。
 
 **UI Languages**: English (default), 繁體中文, 日本語, Español, Français.
 
@@ -16,21 +22,23 @@ A 100% client-side, privacy-first **GLB to VRM 1.0** converter built with `three
   - Optional browser-local author & output terms preset memory (`Save / Clear`), without ever pre-checking rights confirmations.
 - **Transparent Rights & Metadata Preservation**: Preserves source `asset.copyright` and `extras`, writes explicit VRM 1.0 licensing metadata, and exports a JSON conversion report.
 
-## Open-Core & WinRAR Licensing Model
+## Free Core & Optional Support
 
-- **Free Web Core Edition (This Repo)**: Unlimited single-file conversions forever free, MIT-licensed core code, zero login required, ready for GitHub Pages.
-- **Pro & Commercial Edition**: See [PRO_LICENSE.md](./PRO_LICENSE.md) for studio/commercial team licenses, notice-free builds, batch CLI tools, and upcoming SpringBone/VRMA add-ons.
+- **Free Web Core (this repository)**: Unlimited single-file conversions, MIT-licensed core code including commercial use under the MIT notice requirements, no account required.
+- **Future tools**: Batch conversion, SpringBone and VRMA tools are ideas for future evaluation. They are not available products or promised deliverables. See [PRO_LICENSE.md](./PRO_LICENSE.md).
 
-## ♥ Support Ad-Free Operations ($0.99 / Conversion)
+## Support Ad-Free Operation
 
-**PURELOOM** runs ad-free without locking your workflow. If you find this tool helpful, please consider supporting **$0.99 USD per conversion** to help keep the website running smoothly without ads:
-- **GitHub Sponsors**: https://github.com/sponsors/toscacheng99-ui
-- **Solana (SOL / USDC — Solana network ONLY)**: `2mUuDFyFwNi25Qv3JpM8d29FkHMQGreqvR4MvHqQMmkb` ([Verify on Solscan](https://solscan.io/account/2mUuDFyFwNi25Qv3JpM8d29FkHMQGreqvR4MvHqQMmkb))
-  - ⚠️ Please send **ONLY on the Solana network** (do not use ERC-20 or BEP-20).
+PureLoom is free. Suggested voluntary support is **US$0.99 per project** to help MarisVireo maintain ad-free operation. Conversion and downloads never require payment, and support does not purchase priority service or additional features.
+
+- **Public Solana receiving address**: `2mUuDFyFwNi25Qv3JpM8d29FkHMQGreqvR4MvHqQMmkb` ([View address on Solscan](https://solscan.io/account/2mUuDFyFwNi25Qv3JpM8d29FkHMQGreqvR4MvHqQMmkb)).
+- The website wallet link requests native SOL with no preset amount. **US$0.99 is not 0.99 SOL**; the wallet user chooses the amount and reviews fees. The link follows the [Solana Pay specification](https://docs.solanapay.com/spec).
+- Only the public receiving address is in the site. Private keys and user models must never be committed.
+- Traditional payment checkout is not configured; unconfigured payment links stay hidden.
 
 ## Before Publishing to GitHub
 
-1. Edit [`src/config.mjs`](./src/config.mjs) and replace `YOUR_GITHUB_USERNAME` with your GitHub username, repository URL, and Pro/Sponsor checkout links.
+1. Check [`src/config.mjs`](./src/config.mjs) when changing the site URL, repository or approved public support links. The current repository URL is kept for compatibility with existing links.
 2. In your GitHub Repository, open **Settings → Pages → Build and deployment** and set Source to **GitHub Actions**.
 3. Push to `main`; [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) runs `npm test` and builds `dist/`. Pushes and pull requests do **not** deploy the site.
 4. When you are ready to publish, open **Actions → Test, Build and Manually Deploy to GitHub Pages → Run workflow**, select `main`, and explicitly enable **Publish this build to GitHub Pages**. Leaving it disabled runs validation only.
@@ -53,3 +61,7 @@ Open `http://127.0.0.1:4173` (or double-click `start-local.cmd` on Windows). Do 
 - **Runtime**: `three`, `@pixiv/three-vrm` (MIT). Build/test tooling: `esbuild`, `gltf-validator` (dev-only).
 - **Supported Input**: Rigged, upright, +Z-facing, meter-scale humanoid GLB 2.0 (max 100 MiB; Draco / meshopt / KTX2 compression and external resources are not supported).
 - **Out of Scope**: Does not auto-rig unrigged meshes, auto-fix A-pose, or synthesize non-existent blendshapes or SpringBone physics.
+
+## Support
+
+Core conversion stays free. Suggested voluntary support: US$0.99 per project to help maintain ad-free operation. See [support information](./PRO_LICENSE.md). No payment is required for conversion or download.

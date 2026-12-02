@@ -1,3 +1,4 @@
+import {BRAND_COPY} from './brand-copy.mjs';
 import {FLOW_COPY} from './flow-copy.mjs';
 export const LOCALES=['en','zh-Hant','ja','es','fr'];
 export const LOCALE_NAMES={
@@ -104,7 +105,7 @@ export function getExpressionLabels(lang='en'){
 export const TRANSLATIONS={
   en:{
     pageTitle:'PureLoom · GLB to VRM 1.0',
-    pageDesc:'Free Open-Core GLB to VRM 1.0 converter. Inspect humanoid bones, fix skinned mesh hierarchy, apply MToon shading, and export locally without uploading models.',
+    pageDesc:'Free Open-Core GLB to VRM 1.0 converter by MarisVireo (海雲森科技股份有限公司). Give your avatar new possibilities — inspect humanoid bones, fix skinned mesh hierarchy, apply MToon shading, and export locally without uploading models.',
     headerPrivacy:'Free Local Converter · No Uploads',
     editionLabel:'Free Core 1.0',
     bannerTitle:'Forever free for personal & daily use · Unlimited conversions',
@@ -113,9 +114,9 @@ export const TRANSLATIONS={
     bannerOr:'or',
     bannerSponsorLink:'Sponsor',
     bannerDismiss:'Dismiss',
-    eyebrow:'FREE BROWSER TOOL · VRM 1.0 · NO UPLOADS',
+    eyebrow:'MARISVIREO · 海雲森科技 · VRM 1.0 · NO UPLOADS',
     heroTitle:'GLB-VRM Converter',
-    heroLede:'Convert rigged humanoid .glb models into VRM 1.0 avatars directly in your browser.',
+    heroLede:'Give your avatar new possibilities — convert rigged humanoid .glb models into VRM 1.0 avatars directly in your browser.',
     note1:'Unlimited Free Core',
     note2:'100% Client-Side',
     note3:'No Model Uploads',
@@ -266,7 +267,7 @@ export const TRANSLATIONS={
     navLicenses:'Open-Source & Model Licenses',
     navFormatRights:'Format Rights Scope',
     navProLicense:'Pro & Commercial License',
-    footerTag:'This website and its brand assets are created by and belong to PURELOOM.',
+    footerTag:'This website and its brand assets are created by and belong to MarisVireo (海雲森科技股份有限公司).',
     // Dynamic status / errors / report
     stReading:'Reading and inspecting locally…',
     stDemoLoaded:'Sample avatar loaded. It is an original T-pose humanoid; confirm pose to test conversion.',
@@ -361,7 +362,7 @@ export const TRANSLATIONS={
   },
   'zh-Hant':{
     pageTitle:'PureLoom · GLB 轉 VRM 1.0',
-    pageDesc:'PureLoom 免費 Open-Core GLB 轉 VRM 1.0 工具。在瀏覽器內檢查人形骨架、修復蒙皮階層、選用 MToon 材質並下載，模型全程不上傳。',
+    pageDesc:'MarisVireo 海雲森科技免費 Open-Core GLB 轉 VRM 1.0 工具。讓你的化身，開啟更多可能——在瀏覽器內檢查人形骨架、修復蒙皮階層、選用 MToon 材質並下載，模型全程不上傳。',
     headerPrivacy:'免費本機轉換 · 模型不上傳',
     editionLabel:'免費核心 1.0',
     bannerTitle:'個人與日常使用永久免費・不限轉換次數',
@@ -370,9 +371,9 @@ export const TRANSLATIONS={
     bannerOr:'或',
     bannerSponsorLink:'贊助支持',
     bannerDismiss:'稍後再說',
-    eyebrow:'免費本機網頁工具 · VRM 1.0 · 模型不上傳',
+    eyebrow:'海雲森科技 MARISVIREO · VRM 1.0 · 模型不上傳',
     heroTitle:'GLB-VRM 轉換器',
-    heroLede:'直接在瀏覽器內將已綁骨架的人形 .glb 模型轉為 VRM 1.0 虛擬角色，全程不上傳檔案。',
+    heroLede:'讓你的化身，開啟更多可能——直接在瀏覽器內將已綁骨架的人形 .glb 模型轉為 VRM 1.0 虛擬角色，全程不上傳檔案。',
     note1:'不限次數免費',
     note2:'100% 本機處理',
     note3:'模型不上傳',
@@ -523,7 +524,7 @@ export const TRANSLATIONS={
     navLicenses:'開源與模型授權聲明',
     navFormatRights:'格式權利查核範圍',
     navProLicense:'Pro 與商業授權',
-    footerTag:'本網站及相關品牌與產品資產由 PURELOOM 公司建立並歸其所有。',
+    footerTag:'本網站及相關品牌與產品資產由海雲森科技股份有限公司（MarisVireo）建立並歸其所有。',
     stReading:'正在本機讀取與檢查…',
     stDemoLoaded:'範例已載入。它是原創 T-pose 人形，可確認姿勢後直接測試轉換。',
     stAmbiguous:'模型已載入；有多個同名關節，請手動確認未指定的骨架。',
@@ -627,7 +628,7 @@ export const TRANSLATIONS={
     bannerDismiss:'閉じる',
     eyebrow:'無料ブラウザツール · VRM 1.0 · 送信なし',
     heroTitle:'GLB-VRM コンバーター',
-    heroLede:'リグ済み人型 .glb モデルをブラウザ内で直接 VRM 1.0 アバターに変換します。',
+    heroLede:'アバターに新たな可能性を — リグ済み人型 .glb モデルをブラウザ内で直接 VRM 1.0 に変換します。',
     note1:'回数無制限で無料',
     note2:'100% ローカル処理',
     note3:'モデル送信なし',
@@ -778,7 +779,7 @@ export const TRANSLATIONS={
     navLicenses:'OSS・モデルライセンス',
     navFormatRights:'フォーマット権利確認範囲',
     navProLicense:'Pro・商用ライセンス',
-    footerTag:'本ウェブサイトおよび関連資産は PURELOOM により制作・所有されています。',
+    footerTag:'本ウェブサイトおよび関連資産は MarisVireo（海雲森科技股份有限公司）により制作・所有されています。',
     stReading:'ローカルで読み込み・検査中…',
     stDemoLoaded:'サンプルを読み込みました。オリジナル T ポーズモデルのため、姿勢確認後に変換テストできます。',
     stAmbiguous:'モデルを読み込みました。同名ボーンが複数あるため、未割当項目を手動でご確認ください。',
@@ -882,7 +883,7 @@ export const TRANSLATIONS={
     bannerDismiss:'Ocultar',
     eyebrow:'HERRAMIENTA GRATUITA · VRM 1.0 · LOCAL',
     heroTitle:'Conversor GLB-VRM',
-    heroLede:'Convierte modelos humanoides .glb con esqueleto a avatares VRM 1.0 directamente en tu navegador.',
+    heroLede:'Dale nuevas posibilidades a tu avatar — convierte modelos .glb con esqueleto a VRM 1.0 en tu navegador.',
     note1:'Uso gratuito ilimitado',
     note2:'100% en tu navegador',
     note3:'Sin subir archivos',
@@ -1033,7 +1034,7 @@ export const TRANSLATIONS={
     navLicenses:'Licencias OSS y modelos',
     navFormatRights:'Alcance de derechos de formato',
     navProLicense:'Licencia Pro y Comercial',
-    footerTag:'Este sitio web y sus activos de marca han sido creados por y pertenecen a PURELOOM.',
+    footerTag:'Este sitio web y sus activos de marca han sido creados por y pertenecen a MarisVireo',
     stReading:'Leyendo e inspeccionando localmente…',
     stDemoLoaded:'Ejemplo cargado. Confirma la postura para probar la conversión.',
     stAmbiguous:'Modelo cargado; hay articulaciones con nombres similares, revisa los huesos sin asignar.',
@@ -1137,7 +1138,7 @@ export const TRANSLATIONS={
     bannerDismiss:'Masquer',
     eyebrow:'OUTIL GRATUIT · VRM 1.0 · LOCAL',
     heroTitle:'Convertisseur GLB-VRM',
-    heroLede:'Convertissez vos modèles humanoïdes .glb riggés en avatars VRM 1.0 directement dans votre navigateur.',
+    heroLede:'Donnez de nouvelles possibilités à votre avatar — convertissez vos modèles .glb riggés en VRM 1.0 dans votre navigateur.',
     note1:'Gratuit et illimité',
     note2:'100 % local',
     note3:'Aucun envoi serveur',
@@ -1288,7 +1289,7 @@ export const TRANSLATIONS={
     navLicenses:'Licences OSS & modèles',
     navFormatRights:'Portée des droits de format',
     navProLicense:'Licence Pro & Commerciale',
-    footerTag:'Ce site web et ses actifs de marque sont créés par et appartiennent à PURELOOM.',
+    footerTag:'Ce site web et ses actifs de marque sont créés par et appartiennent à MarisVireo',
     stReading:'Lecture et inspection locales…',
     stDemoLoaded:'Exemple chargé. Confirmez la pose pour tester la conversion.',
     stAmbiguous:'Modèle chargé ; plusieurs os portent des noms proches, vérifiez les os non assignés.',
@@ -1381,7 +1382,7 @@ export const TRANSLATIONS={
   }
 };
 
-for(const lang of LOCALES)Object.assign(TRANSLATIONS[lang],FLOW_COPY[lang]);
+for(const lang of LOCALES)Object.assign(TRANSLATIONS[lang],FLOW_COPY[lang],BRAND_COPY[lang]);
 
 export function t(lang,key,vars={}){
   const code=LOCALES.includes(lang)?lang:'en';

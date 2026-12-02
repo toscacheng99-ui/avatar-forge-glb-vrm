@@ -20,7 +20,7 @@ def capture(item):
     name, url = item
     record = {'file': name, 'url': url, 'retrieved_utc': datetime.now(timezone.utc).isoformat()}
     try:
-        with urlopen(Request(url, headers={'User-Agent': 'PureLoom-private-source-review/0.2'}), timeout=25) as response:
+        with urlopen(Request(url, headers={'User-Agent': 'MarisVireo-private-source-review/0.2'}), timeout=25) as response:
             data = response.read(8 * 1024 * 1024)
             record.update(status=response.status, final_url=response.url, bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
         (root / name).write_bytes(data)
