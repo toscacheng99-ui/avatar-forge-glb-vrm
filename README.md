@@ -1,6 +1,7 @@
-# Avatar Forge · GLB → VRM 1.0 Converter (Open-Core)
+# Avatar Forge · GLB → VRM 1.0 Converter
 
-A 100% client-side, privacy-first **GLB to VRM 1.0** converter built with `three` and `@pixiv/three-vrm`, distributed under an **Open-Core + WinRAR-style** licensing model.
+Created and owned by **AVATAR FORGE** (`© 2026 AVATAR FORGE`).  
+A 100% client-side, privacy-first **GLB to VRM 1.0** converter built with `three` and `@pixiv/three-vrm`, distributed under an **Open-Core + WinRAR-style** model.
 
 **UI Languages**: English (default), 繁體中文, 日本語, Español, Français.
 
