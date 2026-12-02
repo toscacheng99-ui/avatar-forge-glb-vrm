@@ -1,4 +1,4 @@
-import {APP_NAME,COMPANY_NAME,COPYRIGHT_NOTICE,APP_VERSION,EDITION_LABEL,POLICY_VERSION,LINKS} from './config.mjs';
+import {APP_NAME,COMPANY_NAME,COPYRIGHT_NOTICE,APP_VERSION,EDITION_LABEL,POLICY_VERSION,LINKS,DONATE} from './config.mjs';
 import {LOCALES,LOCALE_NAMES} from './i18n.mjs';
 
 export function legalFilenameForLang(baseFile,lang='en'){
@@ -39,7 +39,7 @@ const PAGES_BY_LANG={
 <p class="legal-notice">This website and its commercial Pro distributions are created by and belong to <strong>${COMPANY_NAME}</strong> (${COPYRIGHT_NOTICE}).</p>
 <h2>Free Open-Core Web Edition</h2><ul><li>100% client-side GLB → VRM 1.0 conversion built by ${COMPANY_NAME} with unlimited single-file exports and zero model uploads.</li><li>Humanoid bone &amp; expression mapping, safe root-mesh hierarchy fix, optional MToon 1.0 shading, and validation reports.</li></ul>
 <h2>Pro &amp; Commercial Edition (${COMPANY_NAME} Asset)</h2><ul><li><strong>Studio / Commercial Team License</strong>: Notice-free / white-label builds and commercial pipeline support.</li><li><strong>Pro Tooling Add-ons</strong>: Headless batch CLI converter, automated rigging bridge, SpringBone physics authoring, and VRMA export.</li></ul>
-<h2>Support or Purchase</h2><p>Visit <a href="${LINKS.proLicense}" target="_blank" rel="noopener noreferrer">Pro License Details</a> or <a href="${LINKS.sponsor}" target="_blank" rel="noopener noreferrer">Sponsor ${COMPANY_NAME}</a>.</p>`}
+<h2>Support or Purchase</h2><p>Although the core web tool is free, if it helps you, please sponsor ${COMPANY_NAME}:</p><ul><li><strong>GitHub Sponsors</strong>: <a href="${LINKS.sponsor}" target="_blank" rel="noopener noreferrer">${LINKS.sponsor}</a></li><li><strong>Solana (SOL / USDC — Solana network ONLY)</strong>: <code>${DONATE.solanaAddress}</code> (<a href="${DONATE.solscanUrl}" target="_blank" rel="noopener noreferrer">Solscan</a>)</li><li><strong>Commercial Inquiries</strong>: <a href="${LINKS.proLicense}" target="_blank" rel="noopener noreferrer">Pro License Details</a></li></ul>`},
   },
   'zh-Hant':{
     'terms.html':{title:'使用條款',body:`
@@ -58,7 +58,7 @@ const PAGES_BY_LANG={
     'pro-license.html':{title:'Pro 與商業授權',body:`
 <p class="legal-notice">本網站及 Pro 商業授權版本由 <strong>${COMPANY_NAME}</strong> 公司建立並擁有完整資產權利（${COPYRIGHT_NOTICE}）。</p>
 <h2>免費核心版與 Pro 規劃</h2><ul><li><strong>免費網頁核心版</strong>：由 ${COMPANY_NAME} 開發，100% 瀏覽器離線轉換、不限次數、非根節點蒙皮修復、MToon 1.0 選項。</li><li><strong>Pro / 商業授權（${COMPANY_NAME} 商業產品）</strong>：工作室去提醒客製版、批次 CLI 工具、自動綁骨橋接、SpringBone 物理編輯與 VRMA 匯出。</li></ul>
-<p>前往 <a href="${LINKS.proLicense}" target="_blank" rel="noopener noreferrer">Pro 授權詳情</a> 或 <a href="${LINKS.sponsor}" target="_blank" rel="noopener noreferrer">贊助 ${COMPANY_NAME}</a>。</p>`}
+<p>雖然核心版完全免費，但如果好用歡迎贊助 ${COMPANY_NAME}：</p><ul><li><strong>GitHub Sponsors</strong>：<a href="${LINKS.sponsor}" target="_blank" rel="noopener noreferrer">${LINKS.sponsor}</a></li><li><strong>Solana 網路打賞（僅限 Solana 鏈 SOL / USDC）</strong>：<code>${DONATE.solanaAddress}</code>（<a href="${DONATE.solscanUrl}" target="_blank" rel="noopener noreferrer">Solscan 查帳</a>）</li><li><strong>商業授權說明</strong>：<a href="${LINKS.proLicense}" target="_blank" rel="noopener noreferrer">Pro 授權詳情</a></li></ul>`},
   },
   ja:{
     'terms.html':{title:'利用規約',body:`

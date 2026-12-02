@@ -26,7 +26,7 @@ test('rights controls exist once, confirmations are not prechecked, and SEO/loca
   const html=await readFile(new URL('../src/index.html',import.meta.url),'utf8');
   assert(html.includes('<html lang="en">'));assert(html.includes('© 2026 AVATAR FORGE'));
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
-  for(const id of [...Object.keys(CHOICES),...BOOLEAN_RIGHTS,'rightsRole','rightsBasis','rightsAuthority','rightsConfirmed','originalTermsConfirmed','termsAccepted','sourceRights','promoteRootMesh','materialMode','winrarBanner','savePresetButton','clearPresetButton','langSelect','stageThemeButton','unriggedGuide','boneMappingDetails','templatePersonalBtn','templateOpenBtn'])assert(ids.includes(id),id);
+  for(const id of [...Object.keys(CHOICES),...BOOLEAN_RIGHTS,'rightsRole','rightsBasis','rightsAuthority','rightsConfirmed','originalTermsConfirmed','termsAccepted','sourceRights','promoteRootMesh','materialMode','winrarBanner','savePresetButton','clearPresetButton','langSelect','stageThemeButton','unriggedGuide','boneMappingDetails','templatePersonalBtn','templateOpenBtn','sponsorHeaderBadge','copySolanaBtn','solanaAddressText'])assert(ids.includes(id),id);
   assert(!/<input[^>]*\bchecked\b/.test(html));
   for(const page of Object.keys(getLegalPages('en')))assert(html.includes('./'+page));
   for(const lang of LOCALES){

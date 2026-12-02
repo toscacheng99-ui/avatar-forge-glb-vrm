@@ -18,5 +18,9 @@ Intended for studios, VTuber agencies, game teams, and power users who want:
 
 All Pro editions, commercial licenses, and AVATAR FORGE brand/website assets belong exclusively to **AVATAR FORGE**.
 
-## 3. Inquiries & Support
-For commercial licensing, enterprise inquiries, or support, contact **AVATAR FORGE** via [GitHub Issues](https://github.com/toscacheng99-ui/avatar-forge-glb-vrm/issues) or [GitHub Sponsors](https://github.com/sponsors/toscacheng99-ui).
+## 3. Sponsorship, Donations & Inquiries
+Although the core web converter is **100% free**, if you find it useful, please consider sponsoring **AVATAR FORGE**:
+- **GitHub Sponsors**: https://github.com/sponsors/toscacheng99-ui
+- **Solana (SOL / USDC — Solana Network ONLY)**: `2mUuDFyFwNi25Qv3JpM8d29FkHMQGreqvR4MvHqQMmkb` ([View on Solscan](https://solscan.io/account/2mUuDFyFwNi25Qv3JpM8d29FkHMQGreqvR4MvHqQMmkb))
+  - ⚠️ **Network Notice**: Only send SOL or Solana-chain USDC on the **Solana** network.
+- **Commercial / Enterprise Inquiries**: [GitHub Issues](https://github.com/toscacheng99-ui/avatar-forge-glb-vrm/issues)

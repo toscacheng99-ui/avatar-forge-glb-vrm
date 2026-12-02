@@ -3,6 +3,8 @@ dist/
 *.tar.gz
 .execution-profile.json
 test-results/
+wallet.json
+*.keypair.json
 
 # Keep user assets, local credentials and test downloads out of source control.
 *.glb

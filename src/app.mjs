@@ -4,7 +4,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {VRMLoaderPlugin} from '@pixiv/three-vrm';
 import {parseGLB,inspect,autoMap,validateMap,REQUIRED,BONE_KEYS,morphs,autoExpressions,convert} from './core.mjs';
 import {createDemo} from './demo.mjs';
-import {APP_NAME,APP_VERSION,EDITION_LABEL,LINKS} from './config.mjs';
+import {APP_NAME,APP_VERSION,EDITION_LABEL,LINKS,DONATE} from './config.mjs';
 import {POLICY_VERSION,CHOICES,BOOLEAN_RIGHTS,sourceNotices,validateRights} from './rights.mjs';
 import {LOCALES,t,getBoneLabels,getExpressionLabels} from './i18n.mjs';
 import {legalFilenameForLang} from './legal-content.mjs';
@@ -229,6 +229,13 @@ function applyLanguage(lang,{persist=true,userTriggered=false}={}){
   const sponsorUrl=LINKS.sponsor.includes('YOUR_GITHUB_USERNAME')?'./'+legalFilenameForLang('pro-license.html',currentLang):LINKS.sponsor;
   $('proLicenseLink').setAttribute('href',proUrl);
   $('sponsorLink').setAttribute('href',sponsorUrl);
+  $('solanaAddressText').textContent=DONATE.solanaAddress;
+  $('solanaPayLink').setAttribute('href',DONATE.solanaPayUri);
+  $('solscanLink').setAttribute('href',DONATE.solscanUrl);
+  for(const [id,url]of [['kofiLink',DONATE.kofiUrl],['bmacLink',DONATE.buyMeACoffeeUrl],['checkoutLink',DONATE.checkoutUrl]]){
+    const el=$(id);if(!el)continue;
+    if(url?.trim()){el.href=url.trim();el.hidden=false;}else{el.hidden=true;}
+  }
   $('appVersionBadge').textContent=tr('editionLabel');
   if(!current){
     $('fileBadge').textContent=tr('fileBadgeEmpty');
@@ -325,6 +332,15 @@ $('clearPresetButton').addEventListener('click',()=>{
   try{localStorage.removeItem(PRESET_KEY);$('presetStatus').textContent=tr('presetCleared');}catch{}
 });
 $('dismissBannerButton').addEventListener('click',()=>{$('winrarBanner').hidden=true;});
+$('copySolanaBtn').addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(DONATE.solanaAddress);
+    $('copySolanaBtn').textContent=tr('copiedBtn');
+    setTimeout(()=>{if($('copySolanaBtn'))$('copySolanaBtn').textContent=tr('copyAddressBtn');},1800);
+  }catch{
+    window.prompt(tr('copyAddressBtn'),DONATE.solanaAddress);
+  }
+});
 $('langSelect').addEventListener('change',()=>applyLanguage($('langSelect').value,{persist:true,userTriggered:true}));
 
 $('regenerateButton').addEventListener('click',()=>$('convertButton').click());

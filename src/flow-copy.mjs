@@ -1,4 +1,4 @@
-// Copy for the simple conversion flow. Each locale supplies the same keys.
+// Copy for the simple conversion flow & sponsor channels. Each locale supplies the same keys.
 export const FLOW_COPY={
   en:{
     flowAdvanced:'Advanced settings',flowDiagnostics:'Model details',flowResultTools:'Test avatar & download report',flowAnother:'Convert another model',flowRegenerate:'Regenerate VRM',flowDetails:'View details',flowRigHelp:'How to add a skeleton',flowMappingHelp:'Adjust bone mapping',
@@ -7,7 +7,20 @@ export const FLOW_COPY={
     step1:'01 Choose GLB',step2:'02 Generate VRM',step3:'03 Download',
     termsDetailsSummary:'Author & output conditions (optional)',termsDetailsHelp:'These settings are written into the VRM. Blank fields use author-only, non-commercial terms; original rights still apply.',rightsRoleHintDefault:'Optional for local conversion. Source rights are not verified; preview-only selections prevent export.',roleSkip:'Optional — use author-only output terms',optChoose:'— Use default —',presetTemplateApplied:'Template applied. Review the conditions; rights confirmations remain unchecked.',
     stDemoLoaded:'Sample loaded. You can generate a VRM now.',stLoaded:'Model loaded. You can generate a VRM now.',stConverted:'Conversion complete. Download your VRM above.',
-    unriggedTitle:'Add a skeleton before converting',unriggedStep1:'1. Add a humanoid skeleton and skin weights in Blender or a rigging tool of your choice.',unriggedStep2:'2. Export a rigged GLB in T-pose, upright, facing +Z and scaled in meters.',unriggedStep3:'3. Choose that GLB here. If using an external rigging service, check its upload and licensing terms.'
+    unriggedTitle:'Add a skeleton before converting',unriggedStep1:'1. Add a humanoid skeleton and skin weights in Blender or a rigging tool of your choice.',unriggedStep2:'2. Export a rigged GLB in T-pose, upright, facing +Z and scaled in meters.',unriggedStep3:'3. Choose that GLB here. If using an external rigging service, check its upload and licensing terms.',
+    sponsorBadge:'Free · Support Us ♥',
+    bannerTitle:'100% Free to Use — If you find it helpful, please sponsor this project ♥',
+    bannerBody:'Core single-model conversion by AVATAR FORGE is forever free with no limits. Support ongoing development or commercial Pro licensing via:',
+    donateTraditionalTitle:'Card / Platform Support',
+    donateCryptoTitle:'Solana Pay (SOL / USDC)',
+    donateSolanaWarn:'Solana Network ONLY (SOL or USDC on Solana). Do not send via ERC-20 / BEP-20.',
+    copyAddressBtn:'Copy Address',
+    copiedBtn:'✓ Copied!',
+    openWalletBtn:'Open Solana Wallet',
+    viewSolscanBtn:'Solscan / QR',
+    donateKofiBtn:'Support on Ko-fi',
+    donateBmacBtn:'Buy Me a Coffee',
+    donateCheckoutBtn:'Commercial Pro Checkout'
   },
   'zh-Hant':{
     flowAdvanced:'進階設定',flowDiagnostics:'模型詳細資訊',flowResultTools:'測試動作與下載報告',flowAnother:'轉換另一個模型',flowRegenerate:'重新產生 VRM',flowDetails:'查看詳細資訊',flowRigHelp:'如何加入骨架',flowMappingHelp:'調整骨骼對應',
@@ -16,7 +29,20 @@ export const FLOW_COPY={
     step1:'01 選擇 GLB',step2:'02 產生 VRM',step3:'03 下載',
     termsDetailsSummary:'作者與輸出使用條件（選填）',termsDetailsHelp:'這些設定會寫入 VRM。未填時採僅作者使用、非商用等限制；原始權利仍適用。',rightsRoleHintDefault:'本機轉換可略過此區。工具不會驗證原始權利；選擇僅供預覽時會停止輸出。',roleSkip:'選填 — 採僅作者使用的輸出條件',optChoose:'— 使用預設值 —',presetTemplateApplied:'已套用範本。請檢視使用條件；權利確認框仍維持未勾選。',
     stDemoLoaded:'範例已載入，可直接產生 VRM。',stLoaded:'模型已載入，可直接產生 VRM。',stConverted:'轉換完成，可在上方下載 VRM。',
-    unriggedTitle:'請先替模型加入骨架',unriggedStep1:'1. 使用 Blender 或你選擇的綁骨工具，加入人形骨架與蒙皮權重。',unriggedStep2:'2. 匯出已有骨架的 GLB：T-pose、直立、朝向 +Z，並以公尺為單位。',unriggedStep3:'3. 回到這裡選擇綁骨後的 GLB。若使用外部綁骨服務，請先確認其上傳與授權條款。'
+    unriggedTitle:'請先替模型加入骨架',unriggedStep1:'1. 使用 Blender 或你選擇的綁骨工具，加入人形骨架與蒙皮權重。',unriggedStep2:'2. 匯出已有骨架的 GLB：T-pose、直立、朝向 +Z，並以公尺為單位。',unriggedStep3:'3. 回到這裡選擇綁骨後的 GLB。若使用外部綁骨服務，請先確認其上傳與授權條款。',
+    sponsorBadge:'免費工具 · 歡迎贊助 ♥',
+    bannerTitle:'雖然是免費，但如果好用，請贊助本專案 ♥',
+    bannerBody:'AVATAR FORGE 網頁單檔轉檔核心永久免費且不限次數。若這個工具對你有幫助，歡迎透過以下管道贊助或洽詢商業 Pro 授權：',
+    donateTraditionalTitle:'平台贊助與商業授權',
+    donateCryptoTitle:'Solana 鏈上打賞 (SOL / USDC)',
+    donateSolanaWarn:'請務必使用 Solana 網路（SOL 或 Solana 鏈 USDC），切勿轉入 ERC-20 / BEP-20。',
+    copyAddressBtn:'複製收款地址',
+    copiedBtn:'✓ 已複製！',
+    openWalletBtn:'開啟錢包打賞 (Solana Pay)',
+    viewSolscanBtn:'Solscan 查帳 / QR',
+    donateKofiBtn:'Ko-fi 贊助',
+    donateBmacBtn:'Buy Me a Coffee',
+    donateCheckoutBtn:'商業 Pro 授權購買'
   },
   ja:{
     flowAdvanced:'詳細設定',flowDiagnostics:'モデルの詳細',flowResultTools:'動作テストとレポート',flowAnother:'別のモデルを変換',flowRegenerate:'VRM を再生成',flowDetails:'詳細を見る',flowRigHelp:'ボーンを追加するには',flowMappingHelp:'ボーンの対応を調整',
@@ -25,7 +51,20 @@ export const FLOW_COPY={
     step1:'01 GLB を選択',step2:'02 VRM を生成',step3:'03 ダウンロード',
     termsDetailsSummary:'作者と出力利用条件（任意）',termsDetailsHelp:'設定は VRM に記録されます。未入力時は作者のみ・非商用などの制限を使用します。元の権利は引き続き適用されます。',rightsRoleHintDefault:'ローカル変換では省略できます。元の権利は検証しません。プレビューのみを選ぶと出力できません。',roleSkip:'任意 — 作者のみの利用条件を使用',optChoose:'— 初期値を使用 —',presetTemplateApplied:'テンプレートを適用しました。利用条件を確認してください。権利確認は未チェックのままです。',
     stDemoLoaded:'サンプルを読み込みました。VRM を生成できます。',stLoaded:'モデルを読み込みました。VRM を生成できます。',stConverted:'変換完了。上のボタンから VRM をダウンロードできます。',
-    unriggedTitle:'変換前にボーンを追加してください',unriggedStep1:'1. Blender などで人型ボーンとスキンウェイトを追加します。',unriggedStep2:'2. T ポーズ、直立、正面 +Z、メートル単位のリグ付き GLB を出力します。',unriggedStep3:'3. その GLB をここで選択します。外部リグサービスを使う場合は、アップロードとライセンスの条件を確認してください。'
+    unriggedTitle:'変換前にボーンを追加してください',unriggedStep1:'1. Blender などで人型ボーンとスキンウェイトを追加します。',unriggedStep2:'2. T ポーズ、直立、正面 +Z、メートル単位のリグ付き GLB を出力します。',unriggedStep3:'3. その GLB をここで選択します。外部リグサービスを使う場合は、アップロードとライセンスの条件を確認してください。',
+    sponsorBadge:'無料 · 支援する ♥',
+    bannerTitle:'完全無料ですが、役に立ったらぜひ本プロジェクトをご支援ください ♥',
+    bannerBody:'AVATAR FORGE の単体変換コアは永久無料・回数無制限です。開発支援や商用 Pro ライセンスは以下の窓口をご利用ください：',
+    donateTraditionalTitle:'スポンサー・商用ライセンス',
+    donateCryptoTitle:'Solana 送金 (SOL / USDC)',
+    donateSolanaWarn:'必ず Solana ネットワークを選択してください（ERC-20 / BEP-20 不可）。',
+    copyAddressBtn:'アドレスをコピー',
+    copiedBtn:'✓ コピー完了！',
+    openWalletBtn:'Solana ウォレットで開く',
+    viewSolscanBtn:'Solscan / QR',
+    donateKofiBtn:'Ko-fi で支援',
+    donateBmacBtn:'Buy Me a Coffee',
+    donateCheckoutBtn:'Pro ライセンス購入'
   },
   es:{
     flowAdvanced:'Ajustes avanzados',flowDiagnostics:'Detalles del modelo',flowResultTools:'Probar avatar y descargar informe',flowAnother:'Convertir otro modelo',flowRegenerate:'Volver a generar VRM',flowDetails:'Ver detalles',flowRigHelp:'Cómo añadir un esqueleto',flowMappingHelp:'Ajustar huesos',
@@ -34,7 +73,20 @@ export const FLOW_COPY={
     step1:'01 Elegir GLB',step2:'02 Generar VRM',step3:'03 Descargar',
     termsDetailsSummary:'Autor y condiciones de salida (opcional)',termsDetailsHelp:'Se guardan en el VRM. Los campos vacíos usan condiciones solo para el autor y no comerciales. Los derechos originales siguen vigentes.',rightsRoleHintDefault:'Opcional para convertir localmente. No se verifican los derechos originales; elegir solo vista previa bloquea la exportación.',roleSkip:'Opcional — condiciones solo para el autor',optChoose:'— Usar valor predeterminado —',presetTemplateApplied:'Plantilla aplicada. Revisa las condiciones; las confirmaciones de derechos siguen sin marcar.',
     stDemoLoaded:'Ejemplo cargado. Ya puedes generar un VRM.',stLoaded:'Modelo cargado. Ya puedes generar un VRM.',stConverted:'Conversión completada. Descarga el VRM arriba.',
-    unriggedTitle:'Añade un esqueleto antes de convertir',unriggedStep1:'1. Añade un esqueleto humanoide y pesos en Blender o una herramienta de rig.',unriggedStep2:'2. Exporta un GLB con rig en pose T, vertical, mirando a +Z y en metros.',unriggedStep3:'3. Elige ese GLB aquí. Si usas un servicio externo, revisa sus condiciones de subida y licencia.'
+    unriggedTitle:'Añade un esqueleto antes de convertir',unriggedStep1:'1. Añade un esqueleto humanoide y pesos en Blender o una herramienta de rig.',unriggedStep2:'2. Exporta un GLB con rig en pose T, vertical, mirando a +Z y en metros.',unriggedStep3:'3. Elige ese GLB aquí. Si usas un servicio externo, revisa sus condiciones de subida y licencia.',
+    sponsorBadge:'Gratis · Apoyar ♥',
+    bannerTitle:'Es 100% gratis — Si te resulta útil, por favor patrocina este proyecto ♥',
+    bannerBody:'La conversión individual de AVATAR FORGE es gratuita para siempre. Apoya el desarrollo o consulta licencias Pro comerciales:',
+    donateTraditionalTitle:'Plataformas y licencia Pro',
+    donateCryptoTitle:'Solana Pay (SOL / USDC)',
+    donateSolanaWarn:'Usa SOLO la red Solana (SOL o USDC en Solana). No envíes por ERC-20 / BEP-20.',
+    copyAddressBtn:'Copiar dirección',
+    copiedBtn:'✓ ¡Copiada!',
+    openWalletBtn:'Abrir billetera Solana',
+    viewSolscanBtn:'Solscan / QR',
+    donateKofiBtn:'Apoyar en Ko-fi',
+    donateBmacBtn:'Buy Me a Coffee',
+    donateCheckoutBtn:'Comprar Licencia Pro'
   },
   fr:{
     flowAdvanced:'Paramètres avancés',flowDiagnostics:'Détails du modèle',flowResultTools:'Tester l’avatar et télécharger le rapport',flowAnother:'Convertir un autre modèle',flowRegenerate:'Régénérer le VRM',flowDetails:'Voir les détails',flowRigHelp:'Comment ajouter un squelette',flowMappingHelp:'Ajuster les os',
@@ -43,6 +95,19 @@ export const FLOW_COPY={
     step1:'01 Choisir GLB',step2:'02 Générer VRM',step3:'03 Télécharger',
     termsDetailsSummary:'Auteur et conditions de sortie (facultatif)',termsDetailsHelp:'Ces réglages sont enregistrés dans le VRM. Les champs vides limitent l’usage à l’auteur, sans commerce. Les droits d’origine restent applicables.',rightsRoleHintDefault:'Facultatif pour la conversion locale. Les droits d’origine ne sont pas vérifiés ; le mode aperçu seul empêche l’export.',roleSkip:'Facultatif — conditions réservées à l’auteur',optChoose:'— Utiliser la valeur par défaut —',presetTemplateApplied:'Modèle appliqué. Vérifiez les conditions ; les confirmations de droits restent décochées.',
     stDemoLoaded:'Exemple chargé. Vous pouvez générer un VRM.',stLoaded:'Modèle chargé. Vous pouvez générer un VRM.',stConverted:'Conversion terminée. Téléchargez le VRM ci-dessus.',
-    unriggedTitle:'Ajoutez un squelette avant la conversion',unriggedStep1:'1. Ajoutez un squelette humanoïde et des poids dans Blender ou un outil de rig.',unriggedStep2:'2. Exportez un GLB avec rig en T-pose, vertical, face +Z, en mètres.',unriggedStep3:'3. Choisissez ce GLB ici. Pour un service externe, vérifiez ses conditions d’envoi et de licence.'
+    unriggedTitle:'Ajoutez un squelette avant la conversion',unriggedStep1:'1. Ajoutez un squelette humanoïde et des poids dans Blender ou un outil de rig.',unriggedStep2:'2. Exportez un GLB avec rig en T-pose, vertical, face +Z, en mètres.',unriggedStep3:'3. Choisissez ce GLB ici. Pour un service externe, vérifiez ses conditions d’envoi et de licence.',
+    sponsorBadge:'Gratuit · Soutenir ♥',
+    bannerTitle:'100 % gratuit — Si cet outil vous aide, soutenez ce projet ♥',
+    bannerBody:'La conversion unitaire par AVATAR FORGE est gratuite à vie. Soutenez le développement ou les licences Pro commerciales via :',
+    donateTraditionalTitle:'Plateformes & Licence Pro',
+    donateCryptoTitle:'Solana Pay (SOL / USDC)',
+    donateSolanaWarn:'Réseau Solana UNIQUEMENT (SOL ou USDC sur Solana). N’envoyez pas via ERC-20 / BEP-20.',
+    copyAddressBtn:'Copier l’adresse',
+    copiedBtn:'✓ Copiée !',
+    openWalletBtn:'Ouvrir portefeuille Solana',
+    viewSolscanBtn:'Solscan / QR',
+    donateKofiBtn:'Soutenir sur Ko-fi',
+    donateBmacBtn:'Buy Me a Coffee',
+    donateCheckoutBtn:'Licence Pro commerciale'
   }
 };
